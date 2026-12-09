@@ -4,3 +4,4 @@
 *.local.cocovars
 *.cocovars
 .DS_Store
+tmp/
