@@ -1,0 +1,58 @@
+{
+  "$id": "https://schemae.tripleclabs.de/schemas/template-content/custom-app.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "data_container_spec": {
+      "description": "JSON Schema document for the app's data container",
+      "type": "object"
+    },
+    "handle": {
+      "description": "URL-safe handle, unique per tenant",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9-]{0,63}$",
+      "type": "string"
+    },
+    "icon": {
+      "description": "Icon identifier",
+      "type": "string"
+    },
+    "kind": {
+      "description": "Determines rendering location and behavior",
+      "enum": [
+        "PAGE",
+        "DASHBOARD",
+        "KIOSK",
+        "JOB_VIEW"
+      ],
+      "type": "string"
+    },
+    "name": {
+      "description": "Display name of the app",
+      "minLength": 1,
+      "type": "string"
+    },
+    "script": {
+      "description": "JavaScript/TypeScript client script",
+      "type": "string"
+    },
+    "server_api": {
+      "description": "Lua script for server-side RPC handlers",
+      "format": "lua",
+      "type": "string",
+      "x-cococo-test-contract": "lua-normal.testing.json"
+    },
+    "template": {
+      "description": "Vue template HTML",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "handle",
+    "kind",
+    "template",
+    "script"
+  ],
+  "title": "Custom App Template Content",
+  "type": "object"
+}

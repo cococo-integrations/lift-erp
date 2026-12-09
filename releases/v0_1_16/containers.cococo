@@ -1,0 +1,87 @@
+# Instance-scoped progress the syncs keep between runs.
+
+integration_data_container_schema "sync_state" {
+  name        = "sync_state"
+  description = "Progress of one sync: a last-update high-water mark, or the offset of a walk in progress."
+  schema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      cursor         = { type = "string", description = "Lift lastUpdateDate up to which customers have been written." }
+      atCursor       = { type = "array", items = { type = "string" }, description = "Customer ids already written at exactly the cursor." }
+      backfillOffset = { type = "integer", description = "Offset of the customer backfill in progress." }
+      backfillMark   = { type = "string", description = "Newest lastUpdateDate seen when the backfill began." }
+      offset         = { type = "integer", description = "Offset of the contact sweep in progress." }
+    }
+  }
+}
+
+integration_data_container_schema "orders_state" {
+  name        = "orders_state"
+  description = "Progress of the order sync: the Lift last-update date reached, a page walk in progress, and orders to retry."
+  schema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      cursor = { type = "string", description = "Newest Lift lastUpdateDate (a date) of a fully walked window." }
+      offset = { type = "integer", description = "Offset into the current window's walk." }
+      newest = { type = "string", description = "Newest lastUpdateDate seen in the current window so far." }
+      retry  = { type = "array", items = { type = "string" }, description = "Lift headerIds to retry: customer missing or a write failed." }
+    }
+  }
+}
+
+integration_data_container_schema "order_fingerprint" {
+  name        = "order_fingerprint"
+  description = "Checksum of what was last written for one Lift order (key order:<headerId>), so unchanged orders are skipped."
+  schema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      fingerprint = { type = "string" }
+    }
+  }
+}
+
+integration_data_container_schema "order_lots" {
+  name        = "order_lots"
+  description = "The lots of one Lift order on the production dashboard (key lots:<orderNumber>), by order line."
+  schema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      lines = {
+        type = "object"
+        additionalProperties = {
+          type = "array"
+          items = {
+            type                 = "object"
+            additionalProperties = false
+            properties = {
+              jobId     = { type = "integer" }
+              jobLineId = { type = "integer" }
+              stepId    = { type = "integer" }
+              quantity  = { type = "number" }
+              timer     = { type = "boolean" }
+              machine   = { type = "string" }
+              machineId = { type = "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+integration_data_container_schema "progress_state" {
+  name        = "progress_state"
+  description = "The production dashboard as last swept: a checksum of each order's lots, and orders still to re-sync."
+  schema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      onBoard = { type = "object", additionalProperties = { type = "string" } }
+      pending = { type = "array", items = { type = "string" } }
+    }
+  }
+}

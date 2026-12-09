@@ -1,0 +1,2603 @@
+{
+  "$comment": "Binding convention: any dataBinding string may be a literal (no {{ }}) or contain a {{ dot.path }} expression. A standalone \"{{ expr }}\" (the whole trimmed value) preserves the resolved value's type; \"{{ }}\" mixed with other text always renders as a string. \"x-itemsFrom\": \"<key>\" marks a field that resolves against one element of the named sibling array-binding, not the panel root — a hint for tooling (e.g. the builder's live path picker), not consumed by the runtime engine. \"x-binding\": true marks a config property (normally a static literal) as binding-capable using the same {{ }} convention.",
+  "$defs": {
+    "ActionButton": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "disabledCondition": {
+          "description": "Dot-path that, when truthy, disables the button.",
+          "type": "string"
+        },
+        "intent": {
+          "description": "Visual intent: 'primary', 'danger', or default.",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "ActionDef": {
+      "additionalProperties": false,
+      "description": "Maps a user interaction to a state change or graph mutation.",
+      "properties": {
+        "event": {
+          "enum": [
+            "onClick",
+            "onSelect",
+            "onChange",
+            "onActionClick"
+          ],
+          "type": "string"
+        },
+        "key": {
+          "description": "State variable key to update (SET_STATE / SET_LOCAL_STATE).",
+          "type": "string"
+        },
+        "mutationId": {
+          "description": "Identifier of the mutation to trigger (MUTATION).",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "SET_STATE",
+            "SET_LOCAL_STATE",
+            "MUTATION"
+          ],
+          "type": "string"
+        },
+        "valuePath": {
+          "description": "Dot-path into the event context for the new value.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "type"
+      ],
+      "type": "object"
+    },
+    "BindingValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/BindingValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/BindingValue"
+          },
+          "type": "object"
+        }
+      ],
+      "description": "Any JSON value used in a `state`/`variables` tree: a literal, a `$.`-path string, or a nested object/array of the same."
+    },
+    "BlockElement": {
+      "description": "Polymorphic block. Exactly one variant matches on the `type` discriminator. Each variant is self-contained (base props + its own config/dataBinding) with additionalProperties:false.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Block_MetricGroup"
+        },
+        {
+          "$ref": "#/$defs/Block_SparklineChart"
+        },
+        {
+          "$ref": "#/$defs/Block_GaugeChart"
+        },
+        {
+          "$ref": "#/$defs/Block_RecordCard"
+        },
+        {
+          "$ref": "#/$defs/Block_DataList"
+        },
+        {
+          "$ref": "#/$defs/Block_DataTable"
+        },
+        {
+          "$ref": "#/$defs/Block_ProgressBar"
+        },
+        {
+          "$ref": "#/$defs/Block_Checklist"
+        },
+        {
+          "$ref": "#/$defs/Block_AlertBlock"
+        },
+        {
+          "$ref": "#/$defs/Block_MediaPreview"
+        },
+        {
+          "$ref": "#/$defs/Block_SwatchSet"
+        },
+        {
+          "$ref": "#/$defs/Block_RelationGraph"
+        },
+        {
+          "$ref": "#/$defs/Block_MapBlock"
+        },
+        {
+          "$ref": "#/$defs/Block_ActionGroup"
+        },
+        {
+          "$ref": "#/$defs/Block_FilterBar"
+        },
+        {
+          "$ref": "#/$defs/Block_TabSwitch"
+        },
+        {
+          "$ref": "#/$defs/Block_Timeline"
+        },
+        {
+          "$ref": "#/$defs/Block_Form"
+        },
+        {
+          "$ref": "#/$defs/Block_FormBlock"
+        },
+        {
+          "$ref": "#/$defs/Block_Journey"
+        },
+        {
+          "$ref": "#/$defs/Block_Text"
+        },
+        {
+          "$ref": "#/$defs/Block_AiInsight"
+        },
+        {
+          "$ref": "#/$defs/Block_StateInput"
+        },
+        {
+          "$ref": "#/$defs/Block_Pager"
+        }
+      ]
+    },
+    "Block_ActionGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "buttons": {
+          "items": {
+            "$ref": "#/$defs/ActionButton"
+          },
+          "type": "array"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "layout": {
+              "enum": [
+                "row",
+                "column"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "ActionGroup"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_AiInsight": {
+      "additionalProperties": false,
+      "description": "App extension: inline AI analysis of the host panel's data (ai-grounding-v1, capability=analyze). Auto-runs on panel load/refresh; read-only and advisory.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "focus": {
+              "description": "Optional author steer, e.g. \"delivery risk\".",
+              "type": "string"
+            },
+            "scope": {
+              "description": "v1: always the host panel.",
+              "enum": [
+                "panel"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "AiInsight"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_AlertBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "info",
+                "warning",
+                "error",
+                "critical"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "actionLabel": {
+              "description": "Action label — literal text, or a {{ dot.path }} expression. Currently unused by the renderer — see the design spec's deferred decisions.",
+              "type": "string"
+            },
+            "message": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "AlertBlock"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_Checklist": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "showIcons": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "description": "An array of items — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "label": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            },
+            "state": {
+              "description": "Within each item; a done-ish value shows a check — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "Checklist"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_DataList": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "isSelectable": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "badge": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            },
+            "items": {
+              "description": "An array of rows — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "primaryText": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            },
+            "secondaryText": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            },
+            "statusDot": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "DataList"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_DataTable": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "isSortable": {
+              "type": "boolean"
+            },
+            "pagination": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "columns": {
+              "description": "The table's columns — literal text, or a {{ dot.path }} expression.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "accessor": {
+                    "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+                    "type": "string",
+                    "x-itemsFrom": "rows"
+                  },
+                  "header": {
+                    "description": "Column header — literal text, or a {{ dot.path }} expression.",
+                    "type": "string"
+                  },
+                  "isStatus": {
+                    "description": "Render this column as a status badge.",
+                    "type": "boolean"
+                  },
+                  "width": {
+                    "description": "Relative column width hint.",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "header",
+                  "accessor"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "rows": {
+              "description": "An array of rows — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "DataTable"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_FilterBar": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "multiSelect": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "options": {
+              "description": "An array of options — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "value": {
+              "description": "The selected value(s) — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "FilterBar"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_Form": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "$ref": "#/$defs/FormConfig"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "Form"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "config"
+      ],
+      "type": "object"
+    },
+    "Block_FormBlock": {
+      "additionalProperties": false,
+      "description": "App extension (not in the original web catalog): input fields that write workspace state for a following MUTATION action.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "description": "The form's input fields.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "description": "Literal; the state key this field writes.",
+                    "type": "string"
+                  },
+                  "label": {
+                    "description": "Literal field label text.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "description": "Select options.",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "label": {
+                          "description": "Literal option label text.",
+                          "type": "string"
+                        },
+                        "value": {
+                          "description": "Literal option value.",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "placeholder": {
+                    "description": "Literal placeholder text.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "text",
+                      "number",
+                      "toggle",
+                      "select"
+                    ],
+                    "type": "string"
+                  },
+                  "valuePath": {
+                    "description": "The panel-data path to prefill/re-seed from — literal text, or a {{ dot.path }} expression.",
+                    "type": "string",
+                    "x-binding": true
+                  }
+                },
+                "required": [
+                  "key",
+                  "label"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "FormBlock"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_GaugeChart": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "max": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "thickness": {
+              "enum": [
+                "thick",
+                "thin"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "value": {
+              "description": "The number — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "GaugeChart"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_Journey": {
+      "additionalProperties": false,
+      "description": "App extension (not in the original web catalog): embeds a Journey (a guided, multi-step wizard) inline as a panel block.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "handle": {
+              "description": "The stable handle of the journey to embed, chosen from the instance's published journey library. Static and author-chosen — not a {{ }}/$. bindable value.",
+              "type": "string",
+              "x-journeyPicker": true
+            }
+          },
+          "required": [
+            "handle"
+          ],
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "inputs": {
+              "additionalProperties": true,
+              "description": "Maps the embedded journey's declared input keys to values. Each value is a literal JSON value, a bare \"$.state.x\"/\"$.data.x\" path (typed passthrough, missing path resolves to null), or a \"{{ }}\" string template — the same $. expression grammar the Journey engine itself uses for its own step variables, resolved against this block's panel data and shared workspace state. This is a deliberately different convention from the rest of this schema's dataBinding fields (which use only {{ dot.path }} against panel data), because a journey's inputs commonly need to reach shared workspace state, not just this panel's own query result.",
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "Journey"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_MapBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "defaultZoom": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "locations"
+            },
+            "lat": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "locations"
+            },
+            "lng": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "locations"
+            },
+            "locations": {
+              "description": "An array of locations — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "MapBlock"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_MediaPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "aspectRatio": {
+              "type": "string"
+            },
+            "objectFit": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "fallbackText": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "thumbnailUrl": {
+              "description": "The image URL — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "MediaPreview"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_MetricGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "layout": {
+              "enum": [
+                "row",
+                "grid",
+                "list"
+              ],
+              "type": "string"
+            },
+            "size": {
+              "enum": [
+                "large",
+                "standard"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "metrics": {
+              "description": "The metric tiles — literal text, or a {{ dot.path }} expression.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "description": "Label — literal text, or a {{ dot.path }} expression.",
+                    "type": "string"
+                  },
+                  "trend": {
+                    "description": "Literal text, or a {{ dot.path }} expression.",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit — literal text, or a {{ dot.path }} expression.",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "Literal text, or a {{ dot.path }} expression.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "MetricGroup"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_Pager": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "hasNext": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "next": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "panel": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "state": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "panel",
+            "state",
+            "next",
+            "hasNext"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "Pager"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "config"
+      ],
+      "type": "object"
+    },
+    "Block_ProgressBar": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "labelLeft": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "labelRight": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "percentage": {
+              "description": "A 0–100 number — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "ProgressBar"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_RecordCard": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "layout": {
+              "type": "string"
+            },
+            "showAvatar": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "description": "The labelled field rows — literal text, or a {{ dot.path }} expression.",
+              "items": {
+                "$ref": "#/$defs/FieldRef"
+              },
+              "type": "array"
+            },
+            "statusBadge": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "title": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "RecordCard"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_RelationGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "layout": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "edges": {
+              "description": "An array of edges — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "nodes": {
+              "description": "An array of nodes — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "RelationGraph"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_SparklineChart": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "line",
+                "area"
+              ],
+              "type": "string"
+            },
+            "valueKey": {
+              "description": "The number within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-binding": true,
+              "x-itemsFrom": "dataPoints"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "dataPoints": {
+              "description": "An array of numbers, or of objects (see config.valueKey) — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "SparklineChart"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_StateInput": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "control": {
+              "enum": [
+                "text",
+                "date",
+                "number"
+              ]
+            },
+            "empty": {
+              "enum": [
+                "null",
+                "string"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "placeholder": {
+              "type": "string"
+            },
+            "resetState": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "state": {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "label",
+            "control"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "StateInput"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "config"
+      ],
+      "type": "object"
+    },
+    "Block_SwatchSet": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "shape": {
+              "enum": [
+                "circle",
+                "square"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "colorCode": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "swatches"
+            },
+            "label": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "swatches"
+            },
+            "swatches": {
+              "description": "An array of swatches — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "SwatchSet"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_TabSwitch": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "tabs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "TabSwitch"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_Text": {
+      "additionalProperties": false,
+      "description": "App extension (not in the original web catalog): freeform prose with an optional markdown mode.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "markdown": {
+              "type": "boolean"
+            },
+            "style": {
+              "enum": [
+                "title",
+                "heading",
+                "body",
+                "caption"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "description": "Literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "Text"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "Block_Timeline": {
+      "additionalProperties": false,
+      "description": "App extension (not in the original web catalog): a vertical event timeline.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionDef"
+          },
+          "type": "array"
+        },
+        "aiHint": {
+          "type": "string"
+        },
+        "dataBinding": {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            },
+            "items": {
+              "description": "An array of events — literal text, or a {{ dot.path }} expression.",
+              "type": "string"
+            },
+            "statusDot": {
+              "description": "Within each item; tints the marker — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            },
+            "timestamp": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            },
+            "title": {
+              "description": "Within each item — literal text, or a {{ dot.path }} expression.",
+              "type": "string",
+              "x-itemsFrom": "items"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "const": "Timeline"
+        },
+        "visibilityCondition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "FieldRef": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Label — literal text, or a {{ dot.path }} expression.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Literal text, or a {{ dot.path }} expression.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "FormConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "conditionProfile": {
+          "const": "form-predicate/1"
+        },
+        "defaults": {
+          "type": "object"
+        },
+        "errorPrefix": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "errors": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FormField"
+          },
+          "maxItems": 256,
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "columns": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "id": {
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "type": "string"
+              },
+              "parent": {
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "when": {
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "columns"
+            ],
+            "type": "object"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "identity": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "create",
+            "edit"
+          ]
+        },
+        "mutationId": {
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "maxLength": 512,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "record": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "resetLabel": {
+          "type": "string"
+        },
+        "result": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "columns": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "columns"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "submitLabel": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fields",
+        "mutationId",
+        "errors"
+      ],
+      "type": "object"
+    },
+    "FormField": {
+      "additionalProperties": false,
+      "properties": {
+        "clearable": {
+          "type": "boolean"
+        },
+        "control": {
+          "enum": [
+            "text",
+            "textarea",
+            "email",
+            "phone",
+            "password",
+            "number",
+            "toggle",
+            "select",
+            "record-picker",
+            "json"
+          ]
+        },
+        "group": {
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        },
+        "lookup": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "maxLength": 512,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+              "type": "string"
+            },
+            "label": {
+              "maxLength": 512,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+              "type": "string"
+            },
+            "panelId": {
+              "type": "string"
+            },
+            "value": {
+              "maxLength": 512,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "panelId",
+            "items",
+            "value",
+            "label"
+          ],
+          "type": "object"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {}
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "path": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "section": {
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "state": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        },
+        "submit": {
+          "enum": [
+            "always",
+            "changed"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/FormValueContract"
+        },
+        "variant": {
+          "$ref": "#/$defs/FormVariant"
+        }
+      },
+      "required": [
+        "path",
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "FormValueContract": {
+      "additionalProperties": false,
+      "properties": {
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "enum": {
+          "minItems": 1,
+          "type": "array"
+        },
+        "items": {
+          "$ref": "#/$defs/FormValueContract"
+        },
+        "maxItems": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxLength": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "minItems": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "minLength": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "properties": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FormValueContract"
+          },
+          "type": "object"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "serverValidators": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "object",
+            "array",
+            "json"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "FormVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "children": {
+                "items": {
+                  "$ref": "#/$defs/FormVariant"
+                },
+                "maxItems": 256,
+                "type": "array"
+              },
+              "fields": {
+                "items": {
+                  "$ref": "#/$defs/FormField"
+                },
+                "maxItems": 256,
+                "type": "array"
+              },
+              "groups": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "columns": {
+                      "enum": [
+                        1,
+                        2
+                      ]
+                    },
+                    "id": {
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "pattern": "^[a-z][a-z0-9-]*$",
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "when": {
+                      "maxLength": 2048,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "columns"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 64,
+                "type": "array"
+              },
+              "key": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "order": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 256,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "value": {
+                "$ref": "#/$defs/FormValueContract"
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "value"
+            ],
+            "type": "object"
+          },
+          "maxItems": 256,
+          "minItems": 2,
+          "type": "array"
+        },
+        "clearable": {
+          "type": "boolean"
+        },
+        "defaultCase": {
+          "type": "string"
+        },
+        "discriminator": {
+          "type": "string"
+        },
+        "encoding": {
+          "enum": [
+            "one-of",
+            "discriminator"
+          ]
+        },
+        "group": {
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "path": {
+          "maxLength": 512,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "submit": {
+          "enum": [
+            "always",
+            "changed"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "label",
+        "encoding",
+        "cases"
+      ],
+      "type": "object"
+    },
+    "GraphQLMutation": {
+      "additionalProperties": false,
+      "description": "A named graph mutation. `variables` use `$.`-bindings against `$.state`, `$.context` (the triggering record) and `$.preflight`. Runs behind the host's confirm/auth gate.",
+      "properties": {
+        "confirm": {
+          "description": "Confirmation/auth-prompt copy shown before running.",
+          "type": "string"
+        },
+        "document": {
+          "description": "The GraphQL mutation document.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "graphql"
+        },
+        "runningLabel": {
+          "description": "Status copy while in flight.",
+          "type": "string"
+        },
+        "successMessage": {
+          "description": "Status copy on success.",
+          "type": "string"
+        },
+        "variables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BindingValue"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "document"
+      ],
+      "type": "object"
+    },
+    "Initialization": {
+      "additionalProperties": false,
+      "description": "Binds URL parameters and fetches preflight context before panels render.",
+      "properties": {
+        "preflight": {
+          "additionalProperties": false,
+          "description": "An optional GraphQL query run before the dashboard loads to populate global state via the `$.preflight` root.",
+          "properties": {
+            "query": {
+              "description": "The GraphQL query string.",
+              "type": "string"
+            },
+            "variables": {
+              "additionalProperties": {
+                "$ref": "#/$defs/BindingValue"
+              },
+              "description": "Variables for the preflight query, usually mapped from urlBindings.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "urlBindings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Maps raw URL parameters/query strings to initialization variables.",
+          "examples": [
+            {
+              "urlMachineId": "$url.params.machineId"
+            }
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "LayoutPanelRef": {
+      "additionalProperties": false,
+      "description": "A layout node referencing a Panel to render at this location.",
+      "properties": {
+        "panelId": {
+          "description": "Must match an id in the workspace 'panels' array.",
+          "type": "string"
+        },
+        "type": {
+          "const": "panel"
+        },
+        "weight": {
+          "description": "Relative flex-grow within the parent stack.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "panelId"
+      ],
+      "type": "object"
+    },
+    "LayoutStack": {
+      "additionalProperties": false,
+      "description": "A structural container arranging children horizontally or vertically.",
+      "properties": {
+        "children": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LayoutStack"
+              },
+              {
+                "$ref": "#/$defs/LayoutPanelRef"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "direction": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "type": "string"
+        },
+        "type": {
+          "const": "stack"
+        },
+        "weight": {
+          "description": "Relative flex-grow within the parent stack.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "direction",
+        "children"
+      ],
+      "type": "object"
+    },
+    "LuaMutation": {
+      "additionalProperties": false,
+      "description": "Named server Lua action, invoked after confirmation through an authorized host adapter.",
+      "properties": {
+        "confirm": {
+          "description": "Confirmation/auth-prompt copy shown before running.",
+          "type": "string"
+        },
+        "handler": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "lua"
+        },
+        "runningLabel": {
+          "description": "Status copy while in flight.",
+          "type": "string"
+        },
+        "successMessage": {
+          "description": "Status copy on success.",
+          "type": "string"
+        },
+        "variables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BindingValue"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "handler"
+      ],
+      "type": "object"
+    },
+    "MagicQuerySpec": {
+      "additionalProperties": false,
+      "description": "The structured request behind a magicQuery panel. `noun` selects a saved query; `identifier` addresses a single record; `parameters` is a flat filter/argument map. String values only (URI-derived); the server checks the noun/params/enum values against the live registry (Tier-2) — the schema checks structure only.",
+      "properties": {
+        "identifier": {
+          "description": "An optional single-record address (the `#id` fragment of the legacy scalar).",
+          "type": "string"
+        },
+        "noun": {
+          "description": "Which saved query to run. Grammar (checked by the kit's Tier-1 validation, not this schema): ^[A-Za-z][A-Za-z0-9_]*$.",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Flat filter/argument map. Enum literals like `CONFIRMED` stay strings; the server checks enum legality.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "noun",
+        "parameters"
+      ],
+      "type": "object"
+    },
+    "Mutation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/GraphQLMutation"
+        },
+        {
+          "$ref": "#/$defs/LuaMutation"
+        }
+      ]
+    },
+    "Panel": {
+      "additionalProperties": false,
+      "description": "A logical container that fetches its own GraphQL data and maps it to blocks.",
+      "properties": {
+        "aiHint": {
+          "description": "Natural-language description grounding LLM assistants on what this panel represents.",
+          "type": "string"
+        },
+        "blocks": {
+          "description": "The UI blocks rendered inside this panel.",
+          "items": {
+            "$ref": "#/$defs/BlockElement"
+          },
+          "type": "array"
+        },
+        "data": {
+          "description": "The panel's data source. A discriminated union on the optional `kind`: a GraphQL query (`kind:graphql`, or no `kind` — the legacy default), or a structured magic query over the saved-query registry (`kind:magicQuery`).",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PanelDataGraphQL"
+            },
+            {
+              "$ref": "#/$defs/PanelDataMagicQuery"
+            },
+            {
+              "$ref": "#/$defs/PanelDataLua"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "waitForVariables": {
+          "description": "Only these top-level variable names suspend loading while null or missing. An empty list allows all null values. Omission retains legacy gating on any null top-level variable.",
+          "items": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "data",
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "PanelDataGraphQL": {
+      "additionalProperties": false,
+      "description": "GraphQL query and variable bindings for this panel. `kind` is optional here — a legacy panel with no `kind` matches this branch.",
+      "properties": {
+        "kind": {
+          "const": "graphql"
+        },
+        "query": {
+          "type": "string"
+        },
+        "variables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BindingValue"
+          },
+          "description": "Maps query arguments to workspace state via `$.state.*` bindings.",
+          "examples": [
+            {
+              "jobId": "$.state.selectedJobId"
+            }
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "PanelDataLua": {
+      "additionalProperties": false,
+      "description": "Read-only server Lua export. The host binds invocation to the authorized published Workspace; no Lua source is delivered to the client.",
+      "properties": {
+        "handler": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        },
+        "kind": {
+          "const": "lua"
+        },
+        "variables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BindingValue"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "handler"
+      ],
+      "type": "object"
+    },
+    "PanelDataMagicQuery": {
+      "additionalProperties": false,
+      "description": "A structured magic query over the saved-query registry — the first-class alternative to an opaque GraphQL document.",
+      "properties": {
+        "kind": {
+          "const": "magicQuery"
+        },
+        "spec": {
+          "$ref": "#/$defs/MagicQuerySpec"
+        }
+      },
+      "required": [
+        "kind",
+        "spec"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://printdata.platform/schemas/workspace-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Authoritative schema for composable, intent-driven workspaces (workspace-v1). This is the contract for every consumer of these records, in and out of the app: the app validates each record against this schema on load and rejects non-conformant ones. Everything the app emits or reads is documented here, and `additionalProperties` is false throughout so undocumented fields fail validation.",
+  "properties": {
+    "icon": {
+      "description": "Client hint: SF Symbol name for the workspace's shell tab. Consumers without a tab shell may ignore it.",
+      "type": "string"
+    },
+    "id": {
+      "description": "Unique identifier for this workspace.",
+      "type": "string"
+    },
+    "initialization": {
+      "$ref": "#/$defs/Initialization"
+    },
+    "layout": {
+      "$ref": "#/$defs/LayoutStack",
+      "description": "Root node of the structural layout tree."
+    },
+    "mutations": {
+      "description": "Named graph mutations referenced by MUTATION actions via `mutationId`.",
+      "items": {
+        "$ref": "#/$defs/Mutation"
+      },
+      "type": "array"
+    },
+    "panels": {
+      "description": "Panel definitions — each an isolated data-fetching boundary.",
+      "items": {
+        "$ref": "#/$defs/Panel"
+      },
+      "type": "array"
+    },
+    "requiredDomains": {
+      "description": "Client hint: permission domains, any of which unlocks the workspace. Empty/absent = always available.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "role": {
+      "description": "The operational persona this workspace is built for (e.g. 'Production Cell', 'Customer Service').",
+      "examples": [
+        "Production Cell"
+      ],
+      "type": "string"
+    },
+    "state": {
+      "additionalProperties": {
+        "$ref": "#/$defs/BindingValue"
+      },
+      "description": "Global state dictionary. Values are hardcoded defaults or `$.`-bindings (resolved against the preflight result / URL bindings) at launch.",
+      "examples": [
+        {
+          "activeMachineId": "$.preflight.machine.id",
+          "selectedJobId": "JOB_1234"
+        }
+      ],
+      "type": "object"
+    },
+    "title": {
+      "description": "Human-readable title rendered at the top of the workspace.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "role",
+    "title",
+    "layout",
+    "panels"
+  ],
+  "title": "Intelligent Print Workspace Platform",
+  "type": "object"
+}

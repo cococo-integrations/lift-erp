@@ -1,0 +1,701 @@
+{
+  "$defs": {
+    "data-query": {
+      "description": "SQL used to load training data.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-max-utf8-bytes": 262144,
+      "x-cococo-xml-root": "data-query"
+    },
+    "description": {
+      "description": "Description of the model.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-max-utf8-bytes": 262144,
+      "x-cococo-xml-root": "description"
+    },
+    "feature": {
+      "additionalProperties": false,
+      "description": "One feature column.",
+      "properties": {
+        "column": {
+          "description": "",
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "feature"
+    },
+    "features": {
+      "description": "Ordered feature columns, excluding the target.",
+      "items": {
+        "$ref": "#/$defs/feature"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 1,
+      "type": "array",
+      "x-cococo-xml-root": "features"
+    },
+    "forecast": {
+      "additionalProperties": false,
+      "description": "Time-series forecast configuration.",
+      "properties": {
+        "confidenceLevel": {
+          "description": "",
+          "type": "number"
+        },
+        "forecastHorizon": {
+          "description": "",
+          "type": "integer"
+        },
+        "model": {
+          "description": "",
+          "pattern": "^([eE][tT][sS]|[mM][sS][tT][lL]|[pP][rR][oO][pP][hH][eE][tT])$",
+          "type": "string"
+        },
+        "seasonalPeriods": {
+          "$ref": "#/$defs/seasonal-periods"
+        },
+        "timeColumn": {
+          "description": "",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "valueColumn": {
+          "description": "",
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "timeColumn",
+        "valueColumn"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "forecast"
+    },
+    "holdout": {
+      "additionalProperties": false,
+      "description": "Rows kept back from training to score the model.",
+      "properties": {
+        "by": {
+          "description": "",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "fraction": {
+          "description": "",
+          "type": "number"
+        },
+        "key": {
+          "description": "",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "seed": {
+          "description": "",
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "x-cococo-xml-root": "holdout"
+    },
+    "hyperparameters": {
+      "additionalProperties": false,
+      "description": "Optional tabular training hyperparameters.",
+      "properties": {
+        "colsampleBytree": {
+          "description": "",
+          "type": "number"
+        },
+        "eta": {
+          "description": "",
+          "type": "number"
+        },
+        "evalMetric": {
+          "description": "",
+          "type": "string"
+        },
+        "gamma": {
+          "description": "",
+          "type": "number"
+        },
+        "maxDepth": {
+          "description": "",
+          "type": "integer"
+        },
+        "minChildWeight": {
+          "description": "",
+          "type": "number"
+        },
+        "rounds": {
+          "description": "",
+          "type": "integer"
+        },
+        "subsample": {
+          "description": "",
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-cococo-xml-root": "hyperparameters"
+    },
+    "ml-model": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "spec": {
+                  "properties": {
+                    "tabular": {}
+                  },
+                  "required": [
+                    "tabular"
+                  ]
+                }
+              },
+              "required": [
+                "spec"
+              ]
+            },
+            {
+              "properties": {
+                "spec": {
+                  "properties": {
+                    "timeSeries": {}
+                  },
+                  "required": [
+                    "timeSeries"
+                  ]
+                }
+              },
+              "required": [
+                "spec"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "ML configuration. Training data and operational state are not part of this document.",
+      "properties": {
+        "autoPublish": {
+          "description": "",
+          "type": "boolean"
+        },
+        "backend": {
+          "description": "",
+          "pattern": "^([xX][gG][bB][oO][oO][sS][tT]|[aA][uU][gG][uU][rR][sS])$",
+          "type": "string"
+        },
+        "dataQuerySQL": {
+          "$ref": "#/$defs/data-query"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "format": {
+          "description": "",
+          "enum": [
+            "1"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "spec": {
+          "additionalProperties": false,
+          "properties": {
+            "tabular": {
+              "$ref": "#/$defs/tabular"
+            },
+            "timeSeries": {
+              "$ref": "#/$defs/forecast"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "format",
+        "name"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "ml-model"
+    },
+    "normalization": {
+      "description": "Ordered Lua normalization stages.",
+      "items": {
+        "$ref": "#/$defs/stage"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "normalization"
+    },
+    "seasonal-period": {
+      "additionalProperties": false,
+      "description": "One seasonal observation period.",
+      "properties": {
+        "observations": {
+          "description": "",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "observations"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "seasonal-period"
+    },
+    "seasonal-periods": {
+      "description": "Optional seasonal observation periods.",
+      "items": {
+        "$ref": "#/$defs/seasonal-period"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "seasonal-periods"
+    },
+    "stage": {
+      "additionalProperties": false,
+      "description": "A named Lua normalization stage.",
+      "properties": {
+        "name": {
+          "description": "",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "format": "lua",
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "lua",
+          "x-cococo-max-utf8-bytes": 262144,
+          "x-cococo-test-contract": "lua-pure.testing.json"
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "stage"
+    },
+    "tabular": {
+      "additionalProperties": false,
+      "description": "Tabular regression or classification configuration.",
+      "properties": {
+        "featureColumns": {
+          "$ref": "#/$defs/features"
+        },
+        "holdout": {
+          "$ref": "#/$defs/holdout"
+        },
+        "hyperparameters": {
+          "$ref": "#/$defs/hyperparameters"
+        },
+        "normalizationStages": {
+          "$ref": "#/$defs/normalization"
+        },
+        "targetColumn": {
+          "description": "",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "task": {
+          "description": "",
+          "pattern": "^([rR][eE][gG][rR][eE][sS][sS][iI][oO][nN]|[cC][lL][aA][sS][sS][iI][fF][iI][cC][aA][tT][iI][oO][nN])$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "featureColumns",
+        "targetColumn",
+        "task"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "tabular"
+    }
+  },
+  "$ref": "#/$defs/ml-model",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-cococo-xml": {
+    "elements": {
+      "data-query": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "data-query"
+      },
+      "description": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "description"
+      },
+      "feature": {
+        "attributes": [
+          {
+            "name": "column",
+            "value": {
+              "kind": "property",
+              "pointer": "/column"
+            }
+          }
+        ],
+        "content": [],
+        "name": "feature"
+      },
+      "features": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "feature",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "features"
+      },
+      "forecast": {
+        "attributes": [
+          {
+            "name": "model",
+            "value": {
+              "kind": "property",
+              "pointer": "/model"
+            }
+          },
+          {
+            "name": "time-column",
+            "value": {
+              "kind": "property",
+              "pointer": "/timeColumn"
+            }
+          },
+          {
+            "name": "value-column",
+            "value": {
+              "kind": "property",
+              "pointer": "/valueColumn"
+            }
+          },
+          {
+            "name": "horizon",
+            "value": {
+              "kind": "property",
+              "pointer": "/forecastHorizon"
+            }
+          },
+          {
+            "name": "confidence-level",
+            "value": {
+              "kind": "property",
+              "pointer": "/confidenceLevel"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "seasonal-periods",
+            "kind": "element",
+            "pointer": "/seasonalPeriods",
+            "repeated": false
+          }
+        ],
+        "name": "forecast"
+      },
+      "holdout": {
+        "attributes": [
+          {
+            "name": "fraction",
+            "value": {
+              "kind": "property",
+              "pointer": "/fraction"
+            }
+          },
+          {
+            "name": "by",
+            "value": {
+              "kind": "property",
+              "pointer": "/by"
+            }
+          },
+          {
+            "name": "key",
+            "value": {
+              "kind": "property",
+              "pointer": "/key"
+            }
+          },
+          {
+            "name": "seed",
+            "value": {
+              "kind": "property",
+              "pointer": "/seed"
+            }
+          }
+        ],
+        "content": [],
+        "name": "holdout"
+      },
+      "hyperparameters": {
+        "attributes": [
+          {
+            "name": "max-depth",
+            "value": {
+              "kind": "property",
+              "pointer": "/maxDepth"
+            }
+          },
+          {
+            "name": "eta",
+            "value": {
+              "kind": "property",
+              "pointer": "/eta"
+            }
+          },
+          {
+            "name": "rounds",
+            "value": {
+              "kind": "property",
+              "pointer": "/rounds"
+            }
+          },
+          {
+            "name": "subsample",
+            "value": {
+              "kind": "property",
+              "pointer": "/subsample"
+            }
+          },
+          {
+            "name": "colsample-bytree",
+            "value": {
+              "kind": "property",
+              "pointer": "/colsampleBytree"
+            }
+          },
+          {
+            "name": "min-child-weight",
+            "value": {
+              "kind": "property",
+              "pointer": "/minChildWeight"
+            }
+          },
+          {
+            "name": "gamma",
+            "value": {
+              "kind": "property",
+              "pointer": "/gamma"
+            }
+          },
+          {
+            "name": "eval-metric",
+            "value": {
+              "kind": "property",
+              "pointer": "/evalMetric"
+            }
+          }
+        ],
+        "content": [],
+        "name": "hyperparameters"
+      },
+      "ml-model": {
+        "attributes": [
+          {
+            "name": "format",
+            "value": {
+              "kind": "property",
+              "pointer": "/format"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "backend",
+            "value": {
+              "kind": "property",
+              "pointer": "/backend"
+            }
+          },
+          {
+            "name": "auto-publish",
+            "value": {
+              "kind": "property",
+              "pointer": "/autoPublish"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "description",
+            "kind": "element",
+            "pointer": "/description",
+            "repeated": false
+          },
+          {
+            "element": "data-query",
+            "kind": "element",
+            "pointer": "/dataQuerySQL",
+            "repeated": false
+          },
+          {
+            "element": "tabular",
+            "kind": "element",
+            "pointer": "/spec/tabular",
+            "repeated": false
+          },
+          {
+            "element": "forecast",
+            "kind": "element",
+            "pointer": "/spec/timeSeries",
+            "repeated": false
+          }
+        ],
+        "name": "ml-model"
+      },
+      "normalization": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "stage",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "normalization"
+      },
+      "seasonal-period": {
+        "attributes": [
+          {
+            "name": "observations",
+            "value": {
+              "kind": "property",
+              "pointer": "/observations"
+            }
+          }
+        ],
+        "content": [],
+        "name": "seasonal-period"
+      },
+      "seasonal-periods": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "seasonal-period",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "seasonal-periods"
+      },
+      "stage": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/source"
+            }
+          }
+        ],
+        "name": "stage"
+      },
+      "tabular": {
+        "attributes": [
+          {
+            "name": "task",
+            "value": {
+              "kind": "property",
+              "pointer": "/task"
+            }
+          },
+          {
+            "name": "target-column",
+            "value": {
+              "kind": "property",
+              "pointer": "/targetColumn"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "features",
+            "kind": "element",
+            "pointer": "/featureColumns",
+            "repeated": false
+          },
+          {
+            "element": "normalization",
+            "kind": "element",
+            "pointer": "/normalizationStages",
+            "repeated": false
+          },
+          {
+            "element": "hyperparameters",
+            "kind": "element",
+            "pointer": "/hyperparameters",
+            "repeated": false
+          },
+          {
+            "element": "holdout",
+            "kind": "element",
+            "pointer": "/holdout",
+            "repeated": false
+          }
+        ],
+        "name": "tabular"
+      }
+    },
+    "format": "cococo-xml-bindings/1",
+    "root": "ml-model"
+  }
+}

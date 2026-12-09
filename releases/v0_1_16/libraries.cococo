@@ -1,0 +1,53 @@
+integration_library "sync" {
+  name = "sync"
+  source = file("lua/libraries/sync.lua")
+  source.test = file("tests/sync.test.lua")
+}
+
+integration_library "lift" {
+  name = "lift"
+  source = file("lua/libraries/lift.lua")
+  source.test = file("tests/lift.test.lua")
+}
+
+integration_library "contacts" {
+  name = "contacts"
+  source = file("lua/libraries/contacts.lua")
+  source.test = file("tests/contacts.test.lua")
+}
+
+integration_library "customers" {
+  name = "customers"
+  source = file("lua/libraries/customers.lua")
+  source.test = file("tests/customers.test.lua")
+}
+
+integration_library "handlers" {
+  name = "handlers"
+  source = file("lua/libraries/handlers.lua")
+  source.test = file("tests/handlers.test.lua")
+}
+
+integration_library "raw" {
+  name = "raw"
+  source = file("lua/libraries/raw.lua")
+  source.test = file("tests/raw.test.lua")
+}
+
+integration_library "mapping" {
+  name = "mapping"
+  source = file("lua/libraries/mapping.lua")
+  source.test = file("tests/mapping.test.lua")
+}
+
+integration_library "orders" {
+  name = "orders"
+  source = file("lua/libraries/orders.lua")
+  source.test = file("tests/orders.test.lua")
+}
+
+integration_library "progress" {
+  name = "progress"
+  source = file("lua/libraries/progress.lua")
+  source.test = file("tests/progress.test.lua")
+}

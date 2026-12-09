@@ -1,0 +1,6 @@
+# Offline validation only. No deployment endpoint or credentials.
+target = "."
+
+[environments.prod]
+schema = "validation/platform.graphql"
+schema_dir = "validation/schemas"

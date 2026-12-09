@@ -1,0 +1,832 @@
+{
+  "$defs": {
+    "column": {
+      "description": "One literal column name, in output order.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "column"
+    },
+    "columns": {
+      "description": "The columns to export, in order.",
+      "items": {
+        "$ref": "#/$defs/column"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "columns"
+    },
+    "default": {
+      "description": "The parameter's default, written as JSON: `\"0012\"` is text and `12` a number. `null` is different from leaving it out.",
+      "x-cococo-language": "jsonValue",
+      "x-cococo-xml-root": "default"
+    },
+    "definition": {
+      "description": "Complete report definition in JSON. Must be the only child and cannot be combined with report attributes.",
+      "type": "object",
+      "x-cococo-language": "jsonObject",
+      "x-cococo-xml-root": "definition"
+    },
+    "layout": {
+      "description": "Visual document layout in JSON. Use either layout or template for an output.",
+      "type": "object",
+      "x-cococo-language": "jsonObject",
+      "x-cococo-xml-root": "layout"
+    },
+    "option": {
+      "description": "One allowed value.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "option"
+    },
+    "options": {
+      "description": "Fixed choices for a `STRING` parameter: 1 to 100 unique values.",
+      "items": {
+        "$ref": "#/$defs/option"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "options"
+    },
+    "output": {
+      "additionalProperties": false,
+      "description": "One file produced by each run: a PDF, a CSV file or an Excel workbook.",
+      "properties": {
+        "columns": {
+          "$ref": "#/$defs/columns"
+        },
+        "dataset": {
+          "description": "CSV or single-sheet workbook: the dataset to export.",
+          "type": "string"
+        },
+        "folderId": {
+          "description": "With `FILE` storage: the folder to store the file in (a TypeID starting `fld_`).",
+          "type": "string"
+        },
+        "format": {
+          "description": "File type: PDF, CSV or an Excel workbook (`XLSX`).",
+          "enum": [
+            "PDF",
+            "CSV",
+            "XLSX"
+          ],
+          "type": "string"
+        },
+        "layout": {
+          "$ref": "#/$defs/layout"
+        },
+        "name": {
+          "description": "File name, such as `customers.csv`.",
+          "type": "string"
+        },
+        "sheets": {
+          "$ref": "#/$defs/sheets"
+        },
+        "storage": {
+          "description": "`DATABASE` keeps the file with the run (up to 8 MiB); `FILE` puts it in managed file storage (up to 32 MiB).",
+          "enum": [
+            "DATABASE",
+            "FILE"
+          ],
+          "type": "string"
+        },
+        "template": {
+          "$ref": "#/$defs/template"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "storage"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "output"
+    },
+    "outputs": {
+      "description": "The files each run produces.",
+      "items": {
+        "$ref": "#/$defs/output"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "outputs"
+    },
+    "parameter": {
+      "additionalProperties": false,
+      "description": "One input the report asks for when it runs, such as a date range or a customer.",
+      "properties": {
+        "defaultValue": {
+          "$ref": "#/$defs/default"
+        },
+        "entityPrefix": {
+          "description": "For `ENTITY` parameters: the TypeID prefix the value must have.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Label shown to the person running the report.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name used in queries and templates: a letter followed by letters, digits or underscores.",
+          "type": "string"
+        },
+        "options": {
+          "$ref": "#/$defs/options"
+        },
+        "required": {
+          "description": "Set to `true` if the report cannot run without this value.",
+          "type": "boolean"
+        },
+        "type": {
+          "description": "Kind of value. `ENTITY` expects the TypeID of a record.",
+          "enum": [
+            "STRING",
+            "INTEGER",
+            "NUMBER",
+            "BOOLEAN",
+            "DATE",
+            "DATETIME",
+            "ENTITY"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "name",
+        "required",
+        "type"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "parameter"
+    },
+    "parameters": {
+      "description": "The values a person or schedule supplies when the report runs.",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "parameters"
+    },
+    "preparation": {
+      "description": "Optional Lua script that adds or reshapes datasets before the outputs are generated. It receives the report's data as `input` and must return it. It has the language and its libraries, including decimal arithmetic, but no `ctx`: fetch data with `<source>` queries.",
+      "format": "lua",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "lua",
+      "x-cococo-test-contract": "lua-pure.testing.json",
+      "x-cococo-xml-root": "preparation"
+    },
+    "report": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "outputs": {}
+              },
+              "required": [
+                "outputs"
+              ]
+            },
+            {
+              "properties": {
+                "definition": {}
+              },
+              "required": [
+                "definition"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "The root element: a report's parameters, data sources, preparation and output files. Save and publish a version before running or scheduling it.",
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/definition"
+        },
+        "outputs": {
+          "$ref": "#/$defs/outputs"
+        },
+        "parameters": {
+          "$ref": "#/$defs/parameters"
+        },
+        "preparationScript": {
+          "$ref": "#/$defs/preparation"
+        },
+        "schemaVersion": {
+          "description": "Version of the report format. Only `1` is supported.",
+          "type": "integer"
+        },
+        "snapshotRetentionDays": {
+          "description": "Days to keep the data captured for each run, so a failed run can be retried or rendered again; 1 to 3650.",
+          "type": "integer"
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        },
+        "tablePlan": {
+          "$ref": "#/$defs/table-plan"
+        },
+        "transforms": {
+          "$ref": "#/$defs/transforms"
+        }
+      },
+      "type": "object",
+      "x-cococo-xml-root": "report"
+    },
+    "sheet": {
+      "additionalProperties": false,
+      "description": "One worksheet.",
+      "properties": {
+        "columns": {
+          "$ref": "#/$defs/columns"
+        },
+        "dataset": {
+          "description": "The dataset shown on this sheet.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Sheet name; unique within the workbook.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset",
+        "name"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "sheet"
+    },
+    "sheets": {
+      "description": "Workbook only: up to 16 sheets, each with its own dataset and columns. Use this or `dataset`, not both.",
+      "items": {
+        "$ref": "#/$defs/sheet"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "sheets"
+    },
+    "source": {
+      "additionalProperties": false,
+      "description": "One query whose rows become a dataset named after the source. Write MicroSQL or a read-only GraphQL query; parameter values are supplied when the report runs.",
+      "properties": {
+        "cursorVariable": {
+          "description": "GraphQL only: the variable that receives the next page's cursor, so every page is loaded. Needs a `resultPath` pointing at a connection with `edges` and `pageInfo`.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "The query language.",
+          "enum": [
+            "MICRO_SQL",
+            "GRAPHQL"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the dataset this source produces, used by transforms, outputs and templates. `parameters`, `datasets` and `reportMeta` are reserved.",
+          "type": "string"
+        },
+        "query": {
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "text"
+        },
+        "resultPath": {
+          "description": "GraphQL only: dot path under `data` to the rows. Leave it out to use the whole result.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "query"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "source"
+    },
+    "sources": {
+      "description": "The queries that load the report's data.",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "sources"
+    },
+    "table-plan": {
+      "description": "Table selections, filters and ordering in JSON. Sources and parameters must match these selections.",
+      "type": "object",
+      "x-cococo-language": "jsonObject",
+      "x-cococo-xml-root": "table-plan"
+    },
+    "template": {
+      "description": "An embedded PDF document. Write a pdf element here; SwiftXMLPDF provides validation and authoring help.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "xml",
+      "x-cococo-xml-root": "template"
+    },
+    "transform": {
+      "additionalProperties": false,
+      "description": "Lua script that changes or filters each row: it receives the row as `input` and returns the changed row, or `nil` to drop it. It cannot query data.",
+      "properties": {
+        "dataset": {
+          "description": "The dataset whose rows it processes.",
+          "type": "string"
+        },
+        "script": {
+          "format": "lua",
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "lua",
+          "x-cococo-test-contract": "lua-pure.testing.json"
+        }
+      },
+      "required": [
+        "dataset",
+        "script"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "transform"
+    },
+    "transforms": {
+      "description": "Scripts that process rows one at a time, in the order listed.",
+      "items": {
+        "$ref": "#/$defs/transform"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "transforms"
+    }
+  },
+  "$ref": "#/$defs/report",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-cococo-xml": {
+    "elements": {
+      "column": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "column"
+      },
+      "columns": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "column",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "columns"
+      },
+      "default": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "json_text",
+            "pointer": ""
+          }
+        ],
+        "name": "default"
+      },
+      "definition": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "json_text",
+            "pointer": ""
+          }
+        ],
+        "name": "definition"
+      },
+      "layout": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "json_text",
+            "pointer": ""
+          }
+        ],
+        "name": "layout"
+      },
+      "option": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "option"
+      },
+      "options": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "option",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "options"
+      },
+      "output": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "format",
+            "value": {
+              "kind": "property",
+              "pointer": "/format"
+            }
+          },
+          {
+            "name": "storage",
+            "value": {
+              "kind": "property",
+              "pointer": "/storage"
+            }
+          },
+          {
+            "name": "folderId",
+            "value": {
+              "kind": "property",
+              "pointer": "/folderId"
+            }
+          },
+          {
+            "name": "dataset",
+            "value": {
+              "kind": "property",
+              "pointer": "/dataset"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "columns",
+            "kind": "element",
+            "pointer": "/columns",
+            "repeated": false
+          },
+          {
+            "element": "sheets",
+            "kind": "element",
+            "pointer": "/sheets",
+            "repeated": false
+          },
+          {
+            "element": "template",
+            "kind": "element",
+            "pointer": "/template",
+            "repeated": false
+          },
+          {
+            "element": "layout",
+            "kind": "element",
+            "pointer": "/layout",
+            "repeated": false
+          }
+        ],
+        "name": "output"
+      },
+      "outputs": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "output",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "outputs"
+      },
+      "parameter": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          },
+          {
+            "name": "required",
+            "value": {
+              "kind": "property",
+              "pointer": "/required"
+            }
+          },
+          {
+            "name": "entityPrefix",
+            "value": {
+              "kind": "property",
+              "pointer": "/entityPrefix"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "default",
+            "kind": "element",
+            "pointer": "/defaultValue",
+            "repeated": false
+          },
+          {
+            "element": "options",
+            "kind": "element",
+            "pointer": "/options",
+            "repeated": false
+          }
+        ],
+        "name": "parameter"
+      },
+      "parameters": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "parameter",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "parameters"
+      },
+      "preparation": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "preparation"
+      },
+      "report": {
+        "attributes": [
+          {
+            "name": "schemaVersion",
+            "value": {
+              "kind": "property",
+              "pointer": "/schemaVersion"
+            }
+          },
+          {
+            "name": "snapshotRetentionDays",
+            "value": {
+              "kind": "property",
+              "pointer": "/snapshotRetentionDays"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "parameters",
+            "kind": "element",
+            "pointer": "/parameters",
+            "repeated": false
+          },
+          {
+            "element": "sources",
+            "kind": "element",
+            "pointer": "/sources",
+            "repeated": false
+          },
+          {
+            "element": "preparation",
+            "kind": "element",
+            "pointer": "/preparationScript",
+            "repeated": false
+          },
+          {
+            "element": "transforms",
+            "kind": "element",
+            "pointer": "/transforms",
+            "repeated": false
+          },
+          {
+            "element": "outputs",
+            "kind": "element",
+            "pointer": "/outputs",
+            "repeated": false
+          },
+          {
+            "element": "table-plan",
+            "kind": "element",
+            "pointer": "/tablePlan",
+            "repeated": false
+          },
+          {
+            "element": "definition",
+            "kind": "element",
+            "pointer": "/definition",
+            "repeated": false
+          }
+        ],
+        "name": "report"
+      },
+      "sheet": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "dataset",
+            "value": {
+              "kind": "property",
+              "pointer": "/dataset"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "columns",
+            "kind": "element",
+            "pointer": "/columns",
+            "repeated": false
+          }
+        ],
+        "name": "sheet"
+      },
+      "sheets": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "sheet",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "sheets"
+      },
+      "source": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "kind",
+            "value": {
+              "kind": "property",
+              "pointer": "/kind"
+            }
+          },
+          {
+            "name": "resultPath",
+            "value": {
+              "kind": "property",
+              "pointer": "/resultPath"
+            }
+          },
+          {
+            "name": "cursorVariable",
+            "value": {
+              "kind": "property",
+              "pointer": "/cursorVariable"
+            }
+          }
+        ],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/query"
+            }
+          }
+        ],
+        "name": "source"
+      },
+      "sources": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "source",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "sources"
+      },
+      "table-plan": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "json_text",
+            "pointer": ""
+          }
+        ],
+        "name": "table-plan"
+      },
+      "template": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "xml",
+            "pointer": ""
+          }
+        ],
+        "name": "template"
+      },
+      "transform": {
+        "attributes": [
+          {
+            "name": "dataset",
+            "value": {
+              "kind": "property",
+              "pointer": "/dataset"
+            }
+          }
+        ],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/script"
+            }
+          }
+        ],
+        "name": "transform"
+      },
+      "transforms": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "transform",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "transforms"
+      }
+    },
+    "format": "cococo-xml-bindings/1",
+    "root": "report"
+  }
+}

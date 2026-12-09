@@ -1,0 +1,6 @@
+.cococo/
+.env
+.env.*
+*.local.cocovars
+*.cocovars
+.DS_Store

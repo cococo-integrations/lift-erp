@@ -1,0 +1,4859 @@
+{
+  "alternatives": {},
+  "profile": "pure",
+  "typeSpec": {
+    "checkerVersion": "3.3",
+    "documentation": {
+      "base64.decode": "Decode Base64 text (either alphabet) back to its bytes.",
+      "base64.encode": "Base64-encode the bytes of s; urlsafe=true uses the -_ alphabet.",
+      "base64.to_hex": "Transcode Base64 text (either alphabet) to lowercase hex, byte-exact.",
+      "bit32.arshift": "Arithmetic shift of x by disp bits; the sign bit propagates.",
+      "bit32.band": "Bitwise band over up to four unsigned 32-bit operands.",
+      "bit32.bnot": "The bitwise complement of x, in 0…2^32-1.",
+      "bit32.bor": "Bitwise bor over up to four unsigned 32-bit operands.",
+      "bit32.bxor": "Bitwise bxor over up to four unsigned 32-bit operands.",
+      "bit32.extract": "The unsigned value of `width` bits of n starting at bit `field`.",
+      "bit32.lrotate": "Rotates x by disp bits within 32 bits.",
+      "bit32.lshift": "Logical shift of x by disp bits; 32 or more yields 0.",
+      "bit32.replace": "n with `width` bits at `field` replaced by v.",
+      "bit32.rrotate": "Rotates x by disp bits within 32 bits.",
+      "bit32.rshift": "Logical shift of x by disp bits; 32 or more yields 0.",
+      "csv.format": "Format an array of field-array rows as CSV text.",
+      "csv.parse": "Parse CSV text into an array of string-field rows (RFC 4180).",
+      "decimal.abs": "Absolute value of a decimal.",
+      "decimal.add": "Add two decimals (aligned to the larger scale).",
+      "decimal.compare": "Three-way compare two decimals: -1, 0, or 1.",
+      "decimal.div": "Divide a by b to the given scale (half-away rounding).",
+      "decimal.eq": "Whether two decimals are equal in value.",
+      "decimal.format": "Format a decimal with grouping and an optional currency symbol.",
+      "decimal.lt": "Whether a is less than b.",
+      "decimal.lte": "Whether a is less than or equal to b.",
+      "decimal.mul": "Multiply two decimals (result scale = sum of scales, capped).",
+      "decimal.neg": "Negate a decimal.",
+      "decimal.new": "Make a decimal from a string, integer, number+scale, or another decimal.",
+      "decimal.rescale": "Return a at a different scale (half-away rounding when shrinking).",
+      "decimal.sub": "Subtract b from a (aligned to the larger scale).",
+      "decimal.tonumber": "The decimal as a float (may be inexact).",
+      "decimal.tostring": "Canonical decimal string, e.g. \"12.34\".",
+      "hash.crc32": "CRC-32 (IEEE) of the bytes of s, as an integer.",
+      "hash.fnv1a": "32-bit FNV-1a hash of the bytes of s, as an integer.",
+      "hash.hmac_sha256": "HMAC-SHA256 of message under key, as lowercase hex; key_encoding is \"utf8\" (default), \"hex\" or \"base64\".",
+      "hash.sha1": "SHA-1 digest of s as lowercase hex (interop only).",
+      "hash.sha256": "SHA-256 digest of s as lowercase hex.",
+      "hash.verify_hmac_sha256": "Constant-time check of a 64-hex HMAC-SHA256 signature; false (never an error) when malformed or mismatched.",
+      "hex.decode": "Decode an even-length hex string back to its bytes.",
+      "hex.encode": "Lowercase hex of the bytes of s (two digits per byte).",
+      "hex.to_base64": "Transcode hex (either case) to Base64, byte-exact; urlsafe=true uses the -_ alphabet.",
+      "json.array": "A table that always encodes as a JSON array, even when empty.",
+      "json.decode": "Parse a JSON document into a value (objects→tables, null→nil); opts.explicit_null keeps null and each container's kind.",
+      "json.encode": "Encode a value to JSON; opts.indent pretty-prints, opts.sort_keys sorts keys.",
+      "json.isnull": "Whether a value is json.null().",
+      "json.null": "JSON null as a value: encodes as null, and a table can hold it.",
+      "json.object": "A table that always encodes as a JSON object, even when empty.",
+      "select": "select(\"#\", ...) counts the values; select(n, ...) returns the values from position n (negative: from the end).",
+      "stats.max": "The largest element, keeping its integer/float type.",
+      "stats.mean": "The arithmetic mean of the array part (float).",
+      "stats.median": "The median: middle element (odd count) or average of the two middle (even).",
+      "stats.min": "The smallest element, keeping its integer/float type.",
+      "stats.mode": "The most frequent element (smallest value wins ties).",
+      "stats.percentile": "The p-th percentile (0–100) by linear interpolation.",
+      "stats.range": "The spread of the array part: max − min (float).",
+      "stats.stddev": "Standard deviation — population by default, or sample (÷n−1) when sample=true.",
+      "stats.sum": "Sum the array part (integer when exact, else float).",
+      "stats.variance": "Variance of the array part — population (÷n), or sample (÷n−1) when sample=true.",
+      "string.captures": "Array of the pattern's capture groups, or nil if no match.",
+      "string.find": "Find a pattern (or literal, with plain=true); returns start, end, captures… or nil.",
+      "string.gsub": "Replace pattern matches by a string template or function; returns (result, count).",
+      "string.match": "The pattern's captures (or the whole match when it has none), or nil.",
+      "string.matchall": "Array of every substring matching the pattern.",
+      "table.insert": "Appends `value`, or inserts it at `position`, shifting later elements up.",
+      "table.remove": "Removes and returns the last element, or the one at `position`, shifting the rest down.",
+      "template.render": "Render a Mustache template against a data table.",
+      "text.camel": "Convert s to camelCase.",
+      "text.capitalize": "Upper-case the first character of s, leaving the rest unchanged.",
+      "text.dedent": "Remove the longest common leading whitespace from every line of s.",
+      "text.indent": "Prepend a prefix to every non-empty line.",
+      "text.kebab": "Convert s to kebab-case.",
+      "text.ordinal": "English ordinal string for an integer (1→1st, 2→2nd, …).",
+      "text.pascal": "Convert s to PascalCase.",
+      "text.pluralize": "Singular for count==1, else the given or a naive English plural.",
+      "text.slug": "Lowercase ASCII slug of s; non-alphanumeric runs become single dashes, non-ASCII dropped.",
+      "text.snake": "Convert s to snake_case.",
+      "text.title": "Convert s to Title Case.",
+      "text.truncate": "Keep at most len characters, appending an ellipsis when shortened.",
+      "text.wrap": "Greedy word-wrap to width columns.",
+      "tonumber": "Parses a numeric string (or passes a number through); nil when it is not one.",
+      "tpath.delete": "Remove the value at the path (no-op if its parent is absent).",
+      "tpath.exists": "Whether a non-nil value exists at the path.",
+      "tpath.get": "Read t at a dotted/bracketed path, or a default when absent.",
+      "tpath.set": "Write value into t at a path, creating intermediate tables.",
+      "url.decode": "Percent-decode s; %XX → byte, + stays literal.",
+      "url.decode_query": "Parse a query string into a table; + decodes to space.",
+      "url.encode": "Percent-encode s as a URL component (RFC 3986 unreserved set).",
+      "url.encode_query": "Build a sorted, percent-encoded query string from a table.",
+      "uuid.is_valid": "True when the string is a well-formed UUID.",
+      "uuid.nil_uuid": "The all-zero nil UUID.",
+      "uuid.parse": "Validate a UUID string; returns its canonical lowercase form, or nil.",
+      "uuid.version": "The UUID's version digit (0–15), or nil if it is not a UUID.",
+      "validate.check": "Validate value against a JSON-Schema-style table; returns (ok, errors).",
+      "validate.is_valid": "Whether value satisfies the schema (boolean form of check)."
+    },
+    "formatVersion": 1,
+    "schema": {
+      "functions": {
+        "assert": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "parameter",
+              "name": "T"
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "any"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "parameter",
+            "name": "T"
+          }
+        },
+        "assertf": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "string"
+            },
+            {
+              "kind": "variadic",
+              "of": {
+                "kind": "any"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "any"
+          }
+        },
+        "coalesce": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "variadic",
+              "of": {
+                "kind": "any"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "any"
+          }
+        },
+        "default": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "kind": "any"
+          }
+        },
+        "error": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "any"
+              }
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "integer"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "never"
+          }
+        },
+        "getmetatable": {
+          "kind": "function",
+          "parameters": [
+            {
+              "key": {
+                "kind": "any"
+              },
+              "kind": "map",
+              "value": {
+                "kind": "any"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "any"
+          }
+        },
+        "inspect": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "kind": "string"
+          }
+        },
+        "pipe": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "function",
+                "parameters": [
+                  {
+                    "kind": "any"
+                  }
+                ],
+                "returns": {
+                  "kind": "any"
+                }
+              }
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "function",
+                "parameters": [
+                  {
+                    "kind": "any"
+                  }
+                ],
+                "returns": {
+                  "kind": "any"
+                }
+              }
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "function",
+                "parameters": [
+                  {
+                    "kind": "any"
+                  }
+                ],
+                "returns": {
+                  "kind": "any"
+                }
+              }
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "function",
+                "parameters": [
+                  {
+                    "kind": "any"
+                  }
+                ],
+                "returns": {
+                  "kind": "any"
+                }
+              }
+            }
+          ],
+          "returns": {
+            "kind": "any"
+          }
+        },
+        "print": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "variadic",
+              "of": {
+                "kind": "any"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "any"
+          }
+        },
+        "rawequal": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "kind": "boolean"
+          }
+        },
+        "rawget": {
+          "kind": "function",
+          "parameters": [
+            {
+              "key": {
+                "kind": "any"
+              },
+              "kind": "map",
+              "value": {
+                "kind": "any"
+              }
+            },
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "kind": "any"
+          }
+        },
+        "rawset": {
+          "kind": "function",
+          "parameters": [
+            {
+              "key": {
+                "kind": "any"
+              },
+              "kind": "map",
+              "value": {
+                "kind": "any"
+              }
+            },
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "key": {
+              "kind": "any"
+            },
+            "kind": "map",
+            "value": {
+              "kind": "any"
+            }
+          }
+        },
+        "select": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "variadic",
+              "of": {
+                "kind": "any"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "tuple",
+            "members": [
+              {
+                "kind": "variadic",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            ]
+          }
+        },
+        "setmetatable": {
+          "kind": "function",
+          "parameters": [
+            {
+              "key": {
+                "kind": "any"
+              },
+              "kind": "map",
+              "value": {
+                "kind": "any"
+              }
+            },
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "key": {
+              "kind": "any"
+            },
+            "kind": "map",
+            "value": {
+              "kind": "any"
+            }
+          }
+        },
+        "tonumber": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "integer"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "optional",
+            "of": {
+              "kind": "number"
+            }
+          }
+        },
+        "tostring": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "kind": "string"
+          }
+        },
+        "type": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "any"
+            }
+          ],
+          "returns": {
+            "kind": "string"
+          }
+        },
+        "typecheck": {
+          "kind": "function",
+          "parameters": [
+            {
+              "kind": "parameter",
+              "name": "T"
+            },
+            {
+              "kind": "string"
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "parameter",
+            "name": "T"
+          }
+        },
+        "unpack": {
+          "kind": "function",
+          "parameters": [
+            {
+              "key": {
+                "kind": "any"
+              },
+              "kind": "map",
+              "value": {
+                "kind": "any"
+              }
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "integer"
+              }
+            },
+            {
+              "kind": "optional",
+              "of": {
+                "kind": "integer"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "tuple",
+            "members": [
+              {
+                "kind": "variadic",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "globals": {
+        "_VERSION": {
+          "kind": "string"
+        },
+        "base64": {
+          "fields": {
+            "decode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "encode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "to_hex": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "bit32": {
+          "fields": {
+            "arshift": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "band": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "bnot": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "bor": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "bxor": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "extract": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "lrotate": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "lshift": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "replace": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "rrotate": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "rshift": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "csv": {
+          "fields": {
+            "format": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "array",
+                    "of": {
+                      "kind": "any"
+                    }
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "key": {
+                      "kind": "string"
+                    },
+                    "kind": "map",
+                    "value": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "parse": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "key": {
+                      "kind": "string"
+                    },
+                    "kind": "map",
+                    "value": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "array",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "decimal": {
+          "fields": {
+            "abs": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "add": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "compare": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "div": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "eq": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "format": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "key": {
+                      "kind": "string"
+                    },
+                    "kind": "map",
+                    "value": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "lt": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "lte": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "mul": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "neg": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "new": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "rescale": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "sub": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                },
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Decimal"
+              }
+            },
+            "tonumber": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "tostring": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Decimal"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "exports": {
+          "key": {
+            "kind": "string"
+          },
+          "kind": "map",
+          "value": {
+            "kind": "any"
+          }
+        },
+        "hash": {
+          "fields": {
+            "crc32": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "fnv1a": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "hmac_sha256": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "sha1": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "sha256": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "verify_hmac_sha256": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "hex": {
+          "fields": {
+            "decode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "encode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "to_base64": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "input": {
+          "kind": "any"
+        },
+        "json": {
+          "fields": {
+            "array": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "array",
+                    "of": {
+                      "kind": "parameter",
+                      "name": "T"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "parameter",
+                  "name": "T"
+                }
+              }
+            },
+            "decode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "key": {
+                      "kind": "string"
+                    },
+                    "kind": "map",
+                    "value": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "encode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "key": {
+                      "kind": "string"
+                    },
+                    "kind": "map",
+                    "value": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "isnull": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "null": {
+              "kind": "function",
+              "parameters": [],
+              "returns": {
+                "kind": "named",
+                "name": "JSONNull"
+              }
+            },
+            "object": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "optional",
+                  "of": {
+                    "key": {
+                      "kind": "string"
+                    },
+                    "kind": "map",
+                    "value": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "string"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "any"
+                }
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "math": {
+          "fields": {
+            "abs": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "acos": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "approx": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "asin": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "atan": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "atan2": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "ceil": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "clamp": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "cos": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "cosh": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "deg": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "exp": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "floor": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "fmod": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "frexp": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "integer"
+                  }
+                ]
+              }
+            },
+            "huge": {
+              "kind": "number"
+            },
+            "isinteger": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "ldexp": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "lerp": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "log": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "log10": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "max": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "variadic",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "maxinteger": {
+              "kind": "integer"
+            },
+            "min": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "variadic",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "mininteger": {
+              "kind": "integer"
+            },
+            "modf": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            },
+            "pi": {
+              "kind": "number"
+            },
+            "pow": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "rad": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "round": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "sign": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "sin": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "sinh": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "sqrt": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "tan": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "tanh": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "trunc": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "set": {
+          "fields": {
+            "add": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "boolean"
+                }
+              }
+            },
+            "difference": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "boolean"
+                }
+              }
+            },
+            "has": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "intersection": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "boolean"
+                }
+              }
+            },
+            "new": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "boolean"
+                }
+              }
+            },
+            "remove": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "boolean"
+                }
+              }
+            },
+            "tolist": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "union": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "boolean"
+                }
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "stats": {
+          "fields": {
+            "max": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "mean": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "median": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "min": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "mode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "percentile": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "range": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "stddev": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "sum": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "variance": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "array",
+                  "of": {
+                    "kind": "number"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "string": {
+          "fields": {
+            "byte": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "variadic",
+                    "of": {
+                      "kind": "integer"
+                    }
+                  }
+                ]
+              }
+            },
+            "captures": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "optional",
+                "of": {
+                  "kind": "array",
+                  "of": {
+                    "kind": "any"
+                  }
+                }
+              }
+            },
+            "char": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "variadic",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "contains": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "endswith": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "find": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "boolean"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "optional",
+                    "of": {
+                      "kind": "integer"
+                    }
+                  },
+                  {
+                    "kind": "optional",
+                    "of": {
+                      "kind": "integer"
+                    }
+                  },
+                  {
+                    "kind": "variadic",
+                    "of": {
+                      "kind": "optional",
+                      "of": {
+                        "kind": "any"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "format": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "variadic",
+                  "of": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "gsub": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "any"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "integer"
+                  }
+                ]
+              }
+            },
+            "isempty": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "join": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "len": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "lines": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "lower": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "ltrim": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "match": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "variadic",
+                    "of": {
+                      "kind": "optional",
+                      "of": {
+                        "kind": "any"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "matchall": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "padleft": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "padright": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "rep": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "replace": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "reverse": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "rtrim": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "split": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "startswith": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "sub": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "trim": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "upper": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "table": {
+          "fields": {
+            "all": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "any": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "append": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "any"
+                }
+              }
+            },
+            "clear": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "any"
+                }
+              }
+            },
+            "clone": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "parameter",
+                  "name": "T"
+                }
+              ],
+              "returns": {
+                "kind": "parameter",
+                "name": "T"
+              }
+            },
+            "collect": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "concat": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "contains": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "count": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "function",
+                    "parameters": [
+                      {
+                        "kind": "any"
+                      }
+                    ],
+                    "returns": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "deepcopy": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "parameter",
+                  "name": "T"
+                }
+              ],
+              "returns": {
+                "kind": "parameter",
+                "name": "T"
+              }
+            },
+            "defaults": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "any"
+                }
+              }
+            },
+            "drop": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "each": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "extend": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "parameter",
+                  "name": "T"
+                },
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "parameter",
+                "name": "T"
+              }
+            },
+            "filter": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "find": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "findindex": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "flatten": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "group_by": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "any"
+                }
+              }
+            },
+            "has": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "indexof": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "insert": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "isempty": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "items": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "keys": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "map": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "maxn": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "number"
+              }
+            },
+            "merge": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "any"
+                }
+              }
+            },
+            "partition": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "reduce": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    },
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "remove": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "reverse": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "size": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "slice": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "sort": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "function",
+                    "parameters": [
+                      {
+                        "kind": "any"
+                      },
+                      {
+                        "kind": "any"
+                      }
+                    ],
+                    "returns": {
+                      "kind": "boolean"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "nil"
+              }
+            },
+            "sort_by": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "function",
+                    "parameters": [
+                      {
+                        "kind": "any"
+                      },
+                      {
+                        "kind": "any"
+                      }
+                    ],
+                    "returns": {
+                      "kind": "boolean"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "sorted": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "function",
+                    "parameters": [
+                      {
+                        "kind": "any"
+                      },
+                      {
+                        "kind": "any"
+                      }
+                    ],
+                    "returns": {
+                      "kind": "boolean"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "take": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "tomap": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "any"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "any"
+                }
+              }
+            },
+            "unique": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "unique_by": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "function",
+                  "parameters": [
+                    {
+                      "kind": "any"
+                    }
+                  ],
+                  "returns": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            },
+            "unpack": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "variadic",
+                    "of": {
+                      "kind": "any"
+                    }
+                  }
+                ]
+              }
+            },
+            "values": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "array",
+                "of": {
+                  "kind": "any"
+                }
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "template": {
+          "fields": {
+            "render": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "any"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "key": {
+                      "kind": "string"
+                    },
+                    "kind": "map",
+                    "value": {
+                      "kind": "string"
+                    }
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "text": {
+          "fields": {
+            "camel": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "capitalize": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "dedent": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "indent": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "kebab": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "ordinal": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "pascal": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "pluralize": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "slug": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "snake": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "title": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "truncate": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "wrap": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "time": {
+          "fields": {
+            "days": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            },
+            "fromepoch": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "integer"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "hours": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            },
+            "millis": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            },
+            "minutes": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            },
+            "new": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "now": {
+              "kind": "function",
+              "parameters": [],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "parse": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "period": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            },
+            "seconds": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "tpath": {
+          "fields": {
+            "delete": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "parameter",
+                  "name": "T"
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "parameter",
+                "name": "T"
+              }
+            },
+            "exists": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "get": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "any"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "any"
+              }
+            },
+            "set": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "parameter",
+                  "name": "T"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "parameter",
+                "name": "T"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "url": {
+          "fields": {
+            "decode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "decode_query": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "key": {
+                  "kind": "string"
+                },
+                "kind": "map",
+                "value": {
+                  "kind": "string"
+                }
+              }
+            },
+            "encode": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "encode_query": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "key": {
+                    "kind": "string"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "uuid": {
+          "fields": {
+            "is_valid": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "nil_uuid": {
+              "kind": "function",
+              "parameters": [],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "parse": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "optional",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "v4": {
+              "kind": "function",
+              "parameters": [],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "v7": {
+              "kind": "function",
+              "parameters": [],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "version": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "string"
+                }
+              ],
+              "returns": {
+                "kind": "optional",
+                "of": {
+                  "kind": "integer"
+                }
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "validate": {
+          "fields": {
+            "check": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                },
+                {
+                  "key": {
+                    "kind": "string"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "tuple",
+                "members": [
+                  {
+                    "kind": "boolean"
+                  },
+                  {
+                    "kind": "array",
+                    "of": {
+                      "fields": {
+                        "message": {
+                          "kind": "string"
+                        },
+                        "path": {
+                          "kind": "string"
+                        }
+                      },
+                      "kind": "record"
+                    }
+                  }
+                ]
+              }
+            },
+            "is_valid": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "any"
+                },
+                {
+                  "key": {
+                    "kind": "string"
+                  },
+                  "kind": "map",
+                  "value": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "kind": "record"
+        }
+      },
+      "hasModuleLoader": false,
+      "modules": {},
+      "operators": {
+        "Decimal": {
+          "declared": [
+            "add",
+            "eq",
+            "le",
+            "lt",
+            "mul",
+            "sub",
+            "tostring",
+            "unm"
+          ],
+          "liftsInteger": true
+        }
+      },
+      "types": {
+        "Decimal": {
+          "fields": {
+            "scale": {
+              "kind": "integer"
+            },
+            "units": {
+              "kind": "integer"
+            }
+          },
+          "kind": "record"
+        },
+        "JSONArray": {
+          "fields": {},
+          "kind": "record"
+        },
+        "JSONNull": {
+          "fields": {},
+          "kind": "record"
+        },
+        "JSONObject": {
+          "fields": {},
+          "kind": "record"
+        },
+        "Period": {
+          "fields": {
+            "add": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Period"
+                },
+                {
+                  "kind": "named",
+                  "name": "Period"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            },
+            "millis": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Period"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "negate": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Period"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            }
+          },
+          "kind": "record"
+        },
+        "Time": {
+          "fields": {
+            "add": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "named",
+                  "name": "Period"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "after": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "before": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "day": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "diff": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Period"
+              }
+            },
+            "epoch_millis": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "equals": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "boolean"
+              }
+            },
+            "format": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "optional",
+                  "of": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "returns": {
+                "kind": "string"
+              }
+            },
+            "hour": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "minute": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "month": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "offset": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "second": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            },
+            "start_of_day": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "start_of_hour": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "start_of_minute": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "start_of_month": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "start_of_year": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "subtract": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "named",
+                  "name": "Period"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "to_offset": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "integer"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "with": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                },
+                {
+                  "kind": "any"
+                }
+              ],
+              "returns": {
+                "kind": "named",
+                "name": "Time"
+              }
+            },
+            "year": {
+              "kind": "function",
+              "parameters": [
+                {
+                  "kind": "named",
+                  "name": "Time"
+                }
+              ],
+              "returns": {
+                "kind": "integer"
+              }
+            }
+          },
+          "kind": "record"
+        }
+      }
+    },
+    "schemaHash": "v3:c78bdf2c4143e75b"
+  },
+  "version": 1
+}

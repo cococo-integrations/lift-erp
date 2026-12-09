@@ -1,0 +1,104 @@
+# Sync Actions, plus lift_get for inspecting what Lift returns.
+
+integration_action "sync_customers" {
+  name        = "sync_customers"
+  label       = "Sync customers"
+  description = "Sync Lift customers changed since the last run, with their contacts, now."
+  inputSchema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      batch = { type = "number", description = "Read at most this many customers per page (smaller than the sync's own), to test with a few." }
+    }
+  }
+  source = file("lua/actions/sync_customers.lua")
+}
+
+integration_action "sync_contacts" {
+  name        = "sync_contacts"
+  label       = "Sweep contacts"
+  description = "Refresh the contacts of the next page of customers; repeated runs walk every customer."
+  inputSchema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      batch = { type = "number", description = "Take at most this many customers (smaller than the sweep's own page)." }
+    }
+  }
+  source = file("lua/actions/sync_contacts.lua")
+}
+
+integration_action "sync_orders" {
+  name        = "sync_orders"
+  label       = "Sync orders"
+  description = "Sync the next page of Lift orders changed since the last run into Cococo orders, jobs, components and operations, retrying earlier failures first."
+  inputSchema = {
+    type                 = "object"
+    additionalProperties = false
+    properties = {
+      batch = { type = "number", description = "Read at most this many orders (smaller than the sync's own page), to test with a few." }
+    }
+  }
+  source = file("lua/actions/sync_orders.lua")
+}
+
+integration_action "sync_order" {
+  name        = "sync_order"
+  label       = "Sync one order"
+  description = "Read one Lift order by its order number and write it into Cococo now, even if it looks unchanged."
+  inputSchema = {
+    type                 = "object"
+    additionalProperties = false
+    required             = ["orderNumber"]
+    properties = {
+      orderNumber = { type = "string", minLength = 1, description = "Lift order number, e.g. D0004863." }
+    }
+  }
+  source = file("lua/actions/sync_order.lua")
+}
+
+integration_action "sync_progress" {
+  name        = "sync_progress"
+  label       = "Sync production progress"
+  description = "Sweep Lift's production dashboard and re-sync the orders whose lots moved, so operation status follows the shop floor."
+  source = file("lua/actions/sync_progress.lua")
+}
+
+integration_action "sync_status" {
+  name        = "sync_status"
+  label       = "Show sync state"
+  description = "Return the stored progress of each sync without contacting Lift."
+  source = file("lua/actions/sync_status.lua")
+}
+
+integration_action "reset_sync" {
+  name        = "reset_sync"
+  label       = "Reset a sync"
+  description = "Forget one sync's stored progress so its next run starts from the beginning."
+  inputSchema = {
+    type                 = "object"
+    additionalProperties = false
+    required             = ["sync"]
+    properties = {
+      sync = { type = "string", enum = ["sync_customers", "sync_contacts", "sync_orders", "sync_progress"] }
+    }
+  }
+  source = file("lua/actions/reset_sync.lua")
+}
+
+integration_action "lift_get" {
+  name        = "lift_get"
+  label       = "Raw GET against Lift"
+  description = "Read-only inspection: GET a Lift path and return the status and body exactly as Lift sent them, without contract checks."
+  inputSchema = {
+    type                 = "object"
+    additionalProperties = false
+    required             = ["path"]
+    properties = {
+      path  = { type = "string", description = "Relative Lift path, e.g. /api/v1/order-management/order-headers." }
+      query = { type = "object", description = "Query parameters; scalar values only." }
+      limit = { type = "integer", minimum = 1, description = "Keep only the first N items of each top-level array and report the full counts; for large responses." }
+    }
+  }
+  source = file("lua/actions/lift_get.lua")
+}

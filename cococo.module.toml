@@ -1,0 +1,7 @@
+format = 1
+
+[plugins.lift]
+name = "Lift ERP"
+path = "plugins/lift"
+entry = "plugin.lua"
+capabilities = ["graphql"]

@@ -1,0 +1,150 @@
+# Every release label ever published, oldest first. Installed stacks record
+# this history, so labels are never removed or reordered; only the newest
+# releases are declared below. New installations start at default_baseline.
+history {
+  releases = ["0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16"]
+  default_baseline = "0.1.16"
+}
+
+input "lift_url" {
+  type = "string"
+  description = "Base URL of the Lift ERP REST API, as reached by the platform, ending in /erp (for example https://<tenant>.lifterp.com/ords/api/<instance>/erp). Request paths are appended to it."
+}
+
+input "network_name" {
+  type = "string"
+  description = "Name of the network that groups the Lift device."
+  default = "Lift ERP"
+}
+
+input "device_identifier" {
+  type = "string"
+  description = "Unique identifier of the Lift API device. Changing it replaces the device."
+  default = "lift-erp-api"
+}
+
+input "username" {
+  type = "string"
+  description = "Lift API username (HTTP Basic). The password is a secret set on the instance after creation."
+}
+
+input "bot_email" {
+  type = "string"
+  description = "Email for the service account the integration runs as."
+}
+
+input "instance_name" {
+  type = "string"
+  description = "Name of the installed integration instance."
+  default = "Lift ERP"
+}
+
+input "schedule_customers" {
+  type = "bool"
+  description = "Sync customers and their contacts on a schedule."
+  default = false
+}
+
+input "schedule_contacts" {
+  type = "bool"
+  description = "Sweep all contacts on a schedule."
+  default = false
+}
+
+input "schedule_orders" {
+  type = "bool"
+  description = "Sync orders, jobs, components and operations on a schedule."
+  default = false
+}
+
+input "schedule_progress" {
+  type = "bool"
+  description = "Follow production progress on the Lift dashboard on a schedule."
+  default = false
+}
+
+input "mapping" {
+  type = "string"
+  description = "JSON object of mapping overrides for this Lift installation, merged over the built-in defaults. Empty for the defaults. See the README."
+  default = ""
+}
+
+network "lift" {
+  name = input.network_name
+  description = "Lift ERP connectivity."
+}
+
+# Credentials are not held here: the integration instance's configuration
+# supplies the Basic username and password to every request.
+device "lift_api" {
+  identifier   = input.device_identifier
+  name         = "Lift ERP API"
+  deviceType   = "ERP"
+  manufacturer = "Lift"
+  networkId    = network.lift.id
+  isActive     = true
+
+  outboundProtocols = [{
+    kind     = "HTTP"
+    label    = "Lift ERP REST API"
+    url      = input.lift_url
+    authMode = "NONE"
+  }]
+}
+
+# The account the integration runs as, and what it may touch in Cococo.
+service_account "lift" {
+  email = input.bot_email
+  name  = "Lift ERP integration"
+}
+
+iam_policy "lift" {
+  name        = "Lift ERP integration"
+  description = "Permissions for Lift customer, contact, order and production synchronization."
+  document = {
+    version = "1"
+    statements = [{ effect = "ALLOW", actions = [
+      "contact:read", "contact:write", "customer:read", "customer:write",
+      "device:read",
+      "order:read", "order:write", "job:read", "job:write",
+      "jobGroup:read", "jobGroup:write", "jobGroup:list",
+      "component:read", "component:write", "operation:read", "operation:write"
+    ], resources = ["*"] }]
+  }
+}
+
+iam_policy_attachment "lift" {
+  userId   = service_account.lift.id
+  policyId = iam_policy.lift.id
+}
+
+integration "lift_erp" {
+  integrationId = "com.wearecococo.lift-erp"
+  publishedVersionId = integration_definition.v0_1_16.id
+}
+
+# Releases, oldest first. Published content is frozen: change a release by
+# adding a new one, appending its label to history.releases above, and
+# pointing publishedVersionId and the instance's definitionId at it.
+module "v0_1_16" { source = "./releases/v0_1_16" }
+integration_definition "v0_1_16" {
+  history { release = "0.1.16" }
+  sourceXML = xmlencode(module.v0_1_16.document)
+}
+
+# The installed instance, on the published release. The Lift password is a
+# secret: set it on the instance after creation, never in configuration.
+integration_instance "lift" {
+  name         = input.instance_name
+  definitionId = integration_definition.v0_1_16.id
+  botUserId    = service_account.lift.id
+  bindings     = "{\"lift\":\"${device.lift_api.id}\"}"
+  config = jsonencode({
+    username          = input.username
+    scheduleCustomers = input.schedule_customers
+    scheduleContacts  = input.schedule_contacts
+    scheduleOrders    = input.schedule_orders
+    scheduleProgress  = input.schedule_progress
+    mapping           = input.mapping
+  })
+}

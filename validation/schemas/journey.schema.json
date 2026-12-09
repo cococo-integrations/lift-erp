@@ -1,0 +1,1024 @@
+{
+  "$defs": {
+    "AgentHint": {
+      "additionalProperties": false,
+      "properties": {
+        "canSuggest": {
+          "description": "Form steps only: enable one-shot whole-form value proposal where the runner has an agent.",
+          "type": "boolean"
+        },
+        "context": {
+          "description": "Prose handed to the assistant for step-aware help. {{ $. }} templating applies.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "context"
+      ],
+      "type": "object"
+    },
+    "AgentPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "goal": {
+          "description": "Goal handed to the assistant ({{ $. }} templating applies).",
+          "type": "string"
+        },
+        "manualFallback": {
+          "$ref": "#/$defs/InfoPayload",
+          "description": "Rendered as an info step on runners without agent capability. Absent ⇒ the journey is unsupported there (spec §2.2/§5.6)."
+        }
+      },
+      "required": [
+        "goal"
+      ],
+      "type": "object"
+    },
+    "CaptureRule": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[A-Za-z0-9_]+$",
+          "type": "string"
+        },
+        "path": {
+          "description": "Dot-path into the response `data`; the leaf is written to state preserving its JSON type.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "path"
+      ],
+      "type": "object"
+    },
+    "ChoiceOption": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "type": "object"
+    },
+    "Condition": {
+      "description": "Spec §4. Exactly one operator per object — one of {eq, neq, lt, lte, gt, gte, exists} on a leaf, or a composite {all, any, not}. `path` is a `$.` expression; `eq`/`neq` compare with strict semantic equality (no coercion); ordering operators are defined only for number↔number or string↔string pairs and yield false for any other combination.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "eq": {
+              "description": "Typed JSON literal (string / number / boolean / null)."
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "eq"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "neq": {
+              "description": "Typed JSON literal. True when the resolved value does NOT semantically equal this."
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "neq"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "lt": {
+              "description": "Numeric or string literal. True when resolved < literal (same-kind only; else false).",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "lt"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "lte": {
+              "description": "Numeric or string literal. True when resolved <= literal (same-kind only; else false).",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "lte"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "gt": {
+              "description": "Numeric or string literal. True when resolved > literal (same-kind only; else false).",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "gt"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "gte": {
+              "description": "Numeric or string literal. True when resolved >= literal (same-kind only; else false).",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "gte"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "exists": {
+              "type": "boolean"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "exists"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "all"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "any": {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "any"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/Condition"
+            }
+          },
+          "required": [
+            "not"
+          ]
+        }
+      ],
+      "type": "object"
+    },
+    "ExecutePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "capture": {
+          "description": "Load-bearing: a missing path fails the step.",
+          "items": {
+            "$ref": "#/$defs/CaptureRule"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "User-facing; shown on the run button.",
+          "type": "string"
+        },
+        "document": {
+          "description": "GraphQL document; exactly one root operation field, aliased `result`.",
+          "type": "string"
+        },
+        "mutating": {
+          "description": "Require the platform confirm-it's-you gate before running.",
+          "type": "boolean"
+        },
+        "reveal": {
+          "items": {
+            "$ref": "#/$defs/RevealRule"
+          },
+          "type": "array"
+        },
+        "variables": {
+          "$ref": "#/$defs/Variables"
+        }
+      },
+      "required": [
+        "description",
+        "document"
+      ],
+      "type": "object"
+    },
+    "FetchPayload": {
+      "additionalProperties": false,
+      "description": "Read-only 'load one object' step (spec §5.3c). Never mutates — no confirm-it's-you gate.",
+      "properties": {
+        "capture": {
+          "description": "state[key] <- value at a dot-path into the response `data` (whole objects included). Load-bearing: a missing path fails the step.",
+          "items": {
+            "$ref": "#/$defs/CaptureRule"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "description": {
+          "description": "Shown while loading.",
+          "type": "string"
+        },
+        "document": {
+          "description": "GraphQL query document; the root selection SHOULD alias to `result`.",
+          "type": "string"
+        },
+        "variables": {
+          "$ref": "#/$defs/Variables"
+        }
+      },
+      "required": [
+        "description",
+        "document",
+        "capture"
+      ],
+      "type": "object"
+    },
+    "Field": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "choice"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "options"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "resourcePicker"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resourceType"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "date"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "defaultValue": {
+                "description": "An ISO calendar date, such as 2026-09-29.",
+                "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/Condition"
+        },
+        "defaultValue": {
+          "description": "Written to state when the step first shows.",
+          "type": "string"
+        },
+        "help": {
+          "description": "Short inline explanation under the field.",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9_]+$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "multiline",
+            "number",
+            "toggle",
+            "choice",
+            "date",
+            "resourcePicker"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "options": {
+          "description": "choice kind only.",
+          "items": {
+            "$ref": "#/$defs/ChoiceOption"
+          },
+          "type": "array"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "resourceType": {
+          "description": "resourcePicker kind only.",
+          "enum": [
+            "customer",
+            "order",
+            "job",
+            "workcenter"
+          ],
+          "type": "string"
+        },
+        "validation": {
+          "$ref": "#/$defs/FieldValidation"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "FieldValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "max": {
+          "description": "Numeric upper bound (number kind).",
+          "type": "number"
+        },
+        "min": {
+          "description": "Numeric lower bound (number kind).",
+          "type": "number"
+        },
+        "pattern": {
+          "description": "Whole-value regular expression (text/multiline). Empty values pass — `required` handles presence.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "FormPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "fields"
+      ],
+      "type": "object"
+    },
+    "InfoPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "description": "Markdown-lite prose. {{ $. }} templating applies.",
+          "type": "string"
+        },
+        "checklist": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "resource"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resourceType"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "key": {
+          "description": "Read-only launch-context key, addressed as $.inputs[key].",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "resource"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "type": "boolean"
+        },
+        "resourceType": {
+          "description": "Required when kind == resource.",
+          "enum": [
+            "customer",
+            "order",
+            "job",
+            "workcenter"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Journey": {
+      "additionalProperties": false,
+      "properties": {
+        "estimatedMinutes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "icon": {
+          "description": "Icon vocabulary token (spec §2.3). Unknown tokens render the generic icon.",
+          "enum": [
+            "device",
+            "network",
+            "customer",
+            "order",
+            "job",
+            "note",
+            "wrench",
+            "check",
+            "flag",
+            "generic"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "description": "Stable, kebab-case, unique per instance. Resume state and analytics key on it; on collision a server definition overrides a bundled default (spec §8).",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Input"
+          },
+          "type": "array"
+        },
+        "invariants": {
+          "description": "Spec §6.4. Authored obligations `when ⇒ assert` that must hold on every reachable state. `when` (optional scope) and `assert` reuse the shared condition dialect. An omitted `when` is `when = true` (the obligation applies everywhere).",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "assert": {
+                "$ref": "#/$defs/Condition"
+              },
+              "description": {
+                "type": "string"
+              },
+              "id": {
+                "description": "Stable, author-facing identifier.",
+                "type": "string"
+              },
+              "when": {
+                "$ref": "#/$defs/Condition",
+                "description": "Optional scope: the obligation applies only where this condition holds. Omitted ⇔ `when = true` (applies everywhere)."
+              }
+            },
+            "required": [
+              "id",
+              "assert"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "knowledgeCaptureTemplate": {
+          "description": "Optional prose template ({{ $.state.x }}) offered as an editable shop note on completion (spec §9).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outputs": {
+          "description": "Declared result of a finished run (spec §3b). Each output is read from $.state[key] when the run finishes; a host that completes something with the run sends exactly these. Omitted = the journey declares no outputs.",
+          "items": {
+            "$ref": "#/$defs/Output"
+          },
+          "type": "array"
+        },
+        "requiredDomains": {
+          "description": "Offered only if the user's effective permissions grant ANY listed domain. [] = everyone.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schemaVersion": {
+          "const": 2,
+          "default": 2,
+          "description": "This document describes schema 2. A runner hides any journey whose schemaVersion exceeds what it supports (spec §2.2).",
+          "type": "integer"
+        },
+        "steps": {
+          "description": "At least one; the last reachable step should be `done`.",
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "title",
+        "summary",
+        "icon",
+        "estimatedMinutes",
+        "requiredDomains",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "Output": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "resource"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resourceType"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "key": {
+          "description": "The $.state key whose value at finish is the output. Unique among outputs; a required output's key must be written by some step.",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "type": "string"
+        },
+        "kind": {
+          "description": "text = string, number, boolean, resource = { id, label } of resourceType, json = any JSON value.",
+          "enum": [
+            "text",
+            "number",
+            "boolean",
+            "resource",
+            "json"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "type": "boolean"
+        },
+        "resourceType": {
+          "description": "Required when kind == resource; not allowed otherwise.",
+          "enum": [
+            "customer",
+            "order",
+            "job",
+            "workcenter"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "QueryPickPayload": {
+      "additionalProperties": false,
+      "description": "Read-only 'run a query, pick a result' step (spec §5.3a). Never mutates — no confirm-it's-you gate.",
+      "properties": {
+        "capture": {
+          "description": "state[key] <- value at a dot-path WITHIN the chosen result object.",
+          "items": {
+            "$ref": "#/$defs/CaptureRule"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "description": {
+          "description": "User-facing prose shown above the result list.",
+          "type": "string"
+        },
+        "document": {
+          "description": "GraphQL query document.",
+          "type": "string"
+        },
+        "labelPath": {
+          "description": "Dot-path, relative to each result object, to its display label.",
+          "type": "string"
+        },
+        "listPath": {
+          "description": "Dot-path into the response `data` to the array of result objects.",
+          "type": "string"
+        },
+        "sublabelPath": {
+          "description": "Optional dot-path (relative to each result) to a secondary line.",
+          "type": "string"
+        },
+        "variables": {
+          "$ref": "#/$defs/Variables"
+        }
+      },
+      "required": [
+        "description",
+        "document",
+        "listPath",
+        "labelPath",
+        "capture"
+      ],
+      "type": "object"
+    },
+    "RevealRule": {
+      "additionalProperties": false,
+      "properties": {
+        "copyable": {
+          "type": "boolean"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "monospaced": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "key"
+      ],
+      "type": "object"
+    },
+    "SchemaFormPayload": {
+      "additionalProperties": false,
+      "description": "Hosts a platform draft-07 JSON Schema form (spec §5.2b). Never mutates — no confirm-it's-you gate.",
+      "properties": {
+        "outputKey": {
+          "description": "When set, the whole form output is written as one object to $.state[outputKey]; otherwise each top-level property writes $.state[property].",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "type": "string"
+        },
+        "schema": {
+          "description": "An inline draft-07 JSON Schema object, or a `$.` expression string resolving to a schema captured into state at runtime.",
+          "type": [
+            "object",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "schema"
+      ],
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "info"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "info"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "form"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "form"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "schemaForm"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "schemaForm"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "fetch"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fetch"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "queryPick"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "queryPick"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "execute"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "execute"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "waitFor"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "waitFor"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "agent"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "agent"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentPayload"
+        },
+        "condition": {
+          "$ref": "#/$defs/Condition"
+        },
+        "execute": {
+          "$ref": "#/$defs/ExecutePayload"
+        },
+        "fetch": {
+          "$ref": "#/$defs/FetchPayload"
+        },
+        "form": {
+          "$ref": "#/$defs/FormPayload"
+        },
+        "hint": {
+          "$ref": "#/$defs/AgentHint"
+        },
+        "id": {
+          "description": "Unique within the journey; resume targets it.",
+          "type": "string"
+        },
+        "info": {
+          "$ref": "#/$defs/InfoPayload"
+        },
+        "kind": {
+          "enum": [
+            "info",
+            "form",
+            "schemaForm",
+            "fetch",
+            "queryPick",
+            "execute",
+            "waitFor",
+            "agent",
+            "done"
+          ],
+          "type": "string"
+        },
+        "queryPick": {
+          "$ref": "#/$defs/QueryPickPayload"
+        },
+        "schemaForm": {
+          "$ref": "#/$defs/SchemaFormPayload"
+        },
+        "title": {
+          "type": "string"
+        },
+        "waitFor": {
+          "$ref": "#/$defs/WaitPayload"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Variables": {
+      "description": "Structured GraphQL variables (spec §6). Each string leaf is either a whole-value `$.` reference or a literal that may interpolate `{{ $. }}` placeholders; non-string leaves are typed literals. Leaf-level `$.` well-formedness is enforced by the runner/server, not by this schema.",
+      "type": "object"
+    },
+    "WaitPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string"
+        },
+        "equals": {
+          "description": "Typed JSON literal the polled value must equal."
+        },
+        "intervalSeconds": {
+          "default": 3,
+          "type": "number"
+        },
+        "path": {
+          "description": "Dot-path into `data` whose value must equal `equals`.",
+          "type": "string"
+        },
+        "timeoutSeconds": {
+          "default": 120,
+          "type": "number"
+        },
+        "variables": {
+          "$ref": "#/$defs/Variables"
+        }
+      },
+      "required": [
+        "description",
+        "document",
+        "path",
+        "equals"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://cococo.app/schemas/journey.schema.json",
+  "$ref": "#/$defs/Journey",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A guided, data-defined process (spec schema 2). Mirrors the reference Swift runner in cococo/Gateway/Journeys/. See docs/journeys/specification.md.",
+  "title": "CoCoCo Journey"
+}

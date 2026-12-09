@@ -1,0 +1,2971 @@
+{
+  "$defs": {
+    "config-auth-key": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-auth-key"
+    },
+    "config-ca-cert": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-ca-cert"
+    },
+    "config-client-cert": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-client-cert"
+    },
+    "config-client-key": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-client-key"
+    },
+    "config-community": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-community"
+    },
+    "config-credential": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-credential"
+    },
+    "config-password": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-password"
+    },
+    "config-privacy-key": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-privacy-key"
+    },
+    "config-schema": {
+      "description": "JSON Schema for installation variables.",
+      "type": "object",
+      "x-cococo-language": "jsonSchema",
+      "x-cococo-xml-root": "config-schema"
+    },
+    "config-token": {
+      "additionalProperties": false,
+      "description": "Reference to a declared installation variable.",
+      "properties": {
+        "config": {
+          "description": "",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "config-token"
+    },
+    "cron": {
+      "additionalProperties": false,
+      "description": "Cron schedule trigger.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "CRON",
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "schedule": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "handler",
+        "kind",
+        "name",
+        "schedule"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "cron"
+    },
+    "description": {
+      "description": "Human-readable definition description.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "description"
+    },
+    "edge-app": {
+      "additionalProperties": false,
+      "description": "Portable EdgeApp definition.",
+      "properties": {
+        "configSchema": {
+          "$ref": "#/$defs/config-schema"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "execCommands": {
+          "$ref": "#/$defs/exec-commands"
+        },
+        "format": {
+          "description": "",
+          "enum": [
+            "1"
+          ],
+          "type": "string"
+        },
+        "handle": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "handlers": {
+          "$ref": "#/$defs/handlers"
+        },
+        "httpRoutes": {
+          "$ref": "#/$defs/http-routes"
+        },
+        "isActive": {
+          "description": "",
+          "type": "boolean"
+        },
+        "libraries": {
+          "$ref": "#/$defs/libraries"
+        },
+        "logLevel": {
+          "description": "",
+          "enum": [
+            "debug",
+            "error",
+            "info",
+            "off",
+            "warning"
+          ],
+          "type": "string"
+        },
+        "modbusPorts": {
+          "$ref": "#/$defs/modbus-ports"
+        },
+        "mqttBrokers": {
+          "$ref": "#/$defs/mqtt-brokers"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "onMessage": {
+          "$ref": "#/$defs/on-message"
+        },
+        "opcuaEndpoints": {
+          "$ref": "#/$defs/opcua-endpoints"
+        },
+        "snmpDevices": {
+          "$ref": "#/$defs/snmp-devices"
+        },
+        "triggers": {
+          "$ref": "#/$defs/triggers"
+        }
+      },
+      "required": [
+        "handle",
+        "name"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "edge-app"
+    },
+    "exec-arg": {
+      "description": "One command-line argument.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "exec-arg"
+    },
+    "exec-command": {
+      "additionalProperties": false,
+      "description": "One executable with arguments, outputs, environment settings and limits.",
+      "properties": {
+        "args": {
+          "items": {
+            "$ref": "#/$defs/exec-arg"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "env": {
+          "items": {
+            "$ref": "#/$defs/exec-env"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "maxStdoutBytes": {
+          "description": "",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/exec-output"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "path": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "timeoutMs": {
+          "description": "",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "exec-command"
+    },
+    "exec-commands": {
+      "description": "Permitted local commands.",
+      "items": {
+        "$ref": "#/$defs/exec-command"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "exec-commands"
+    },
+    "exec-env": {
+      "additionalProperties": false,
+      "description": "One clean environment entry.",
+      "properties": {
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "text"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "exec-env"
+    },
+    "exec-output": {
+      "additionalProperties": false,
+      "description": "One named temporary output.",
+      "properties": {
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "exec-output"
+    },
+    "file-created": {
+      "additionalProperties": false,
+      "description": "File creation trigger.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "FILE_CREATED",
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "pattern": {
+          "description": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "handler",
+        "kind",
+        "name",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "file-created"
+    },
+    "file-deleted": {
+      "additionalProperties": false,
+      "description": "File deletion trigger.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "FILE_DELETED",
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "pattern": {
+          "description": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "handler",
+        "kind",
+        "name",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "file-deleted"
+    },
+    "handler": {
+      "additionalProperties": false,
+      "description": "Named Lua handler source.",
+      "properties": {
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "lua"
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "handler"
+    },
+    "handlers": {
+      "description": "Named Lua handlers.",
+      "items": {
+        "$ref": "#/$defs/handler"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "handlers"
+    },
+    "http-auth": {
+      "additionalProperties": false,
+      "description": "Explicit route authentication policy.",
+      "properties": {
+        "basicCredentials": {
+          "items": {
+            "$ref": "#/$defs/config-credential"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "bearerTokens": {
+          "items": {
+            "$ref": "#/$defs/config-token"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "mode": {
+          "description": "",
+          "enum": [
+            "basic",
+            "bearer",
+            "none"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "http-auth"
+    },
+    "http-route": {
+      "additionalProperties": false,
+      "description": "Method, path, handler, auth, and limits.",
+      "properties": {
+        "auth": {
+          "$ref": "#/$defs/http-auth"
+        },
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxBodyBytes": {
+          "description": "",
+          "maximum": 50000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "method": {
+          "description": "",
+          "enum": [
+            "any",
+            "delete",
+            "get",
+            "patch",
+            "post",
+            "put"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "timeoutMs": {
+          "description": "",
+          "maximum": 120000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "auth",
+        "handler",
+        "method",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "http-route"
+    },
+    "http-routes": {
+      "description": "Inbound HTTP route definitions.",
+      "items": {
+        "$ref": "#/$defs/http-route"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "http-routes"
+    },
+    "libraries": {
+      "description": "Named reusable Lua libraries.",
+      "items": {
+        "$ref": "#/$defs/library"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "libraries"
+    },
+    "library": {
+      "additionalProperties": false,
+      "description": "Named reusable Lua source.",
+      "properties": {
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "lua"
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "library"
+    },
+    "modbus-poll": {
+      "additionalProperties": false,
+      "description": "One Modbus poll and handler binding.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "intervalMs": {
+          "description": "",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "reads": {
+          "items": {
+            "$ref": "#/$defs/modbus-read"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "handler",
+        "intervalMs",
+        "name",
+        "reads"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "modbus-poll"
+    },
+    "modbus-poll-groups": {
+      "description": "Modbus polling schedules.",
+      "items": {
+        "$ref": "#/$defs/modbus-poll"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 1,
+      "type": "array",
+      "x-cococo-xml-root": "modbus-poll-groups"
+    },
+    "modbus-port": {
+      "additionalProperties": false,
+      "description": "One named Modbus transport.",
+      "properties": {
+        "baudRate": {
+          "description": "",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "dataBits": {
+          "description": "",
+          "maximum": 9,
+          "minimum": 5,
+          "type": "integer"
+        },
+        "host": {
+          "description": "",
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parity": {
+          "description": "",
+          "enum": [
+            "even",
+            "none",
+            "odd"
+          ],
+          "type": "string"
+        },
+        "port": {
+          "description": "",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "serialPath": {
+          "description": "",
+          "type": "string"
+        },
+        "slaves": {
+          "$ref": "#/$defs/modbus-slaves"
+        },
+        "stopBits": {
+          "description": "",
+          "maximum": 2,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "transport": {
+          "description": "",
+          "enum": [
+            "rtu",
+            "rtu-over-tcp",
+            "tcp"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "slaves",
+        "transport"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "modbus-port"
+    },
+    "modbus-ports": {
+      "description": "Modbus transport definitions.",
+      "items": {
+        "$ref": "#/$defs/modbus-port"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "modbus-ports"
+    },
+    "modbus-read": {
+      "additionalProperties": false,
+      "description": "Typed Modbus address read.",
+      "properties": {
+        "address": {
+          "description": "",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "byteOrder": {
+          "description": "",
+          "enum": [
+            "big",
+            "little"
+          ],
+          "type": "string"
+        },
+        "function": {
+          "description": "",
+          "enum": [
+            "coils",
+            "discrete",
+            "holding",
+            "input"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "label": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "quantity": {
+          "description": "",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scale": {
+          "description": "",
+          "type": "number"
+        },
+        "type": {
+          "description": "",
+          "enum": [
+            "bool",
+            "float32",
+            "int16",
+            "int32",
+            "raw",
+            "uint16",
+            "uint32"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "wordOrder": {
+          "description": "",
+          "enum": [
+            "high",
+            "low"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "function",
+        "label",
+        "quantity",
+        "type"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "modbus-read"
+    },
+    "modbus-slave": {
+      "additionalProperties": false,
+      "description": "One slave unit.",
+      "properties": {
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "pollGroups": {
+          "$ref": "#/$defs/modbus-poll-groups"
+        },
+        "unitId": {
+          "description": "",
+          "maximum": 247,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "pollGroups",
+        "unitId"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "modbus-slave"
+    },
+    "modbus-slaves": {
+      "description": "Modbus slave definitions.",
+      "items": {
+        "$ref": "#/$defs/modbus-slave"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 1,
+      "type": "array",
+      "x-cococo-xml-root": "modbus-slaves"
+    },
+    "mqtt-broker": {
+      "additionalProperties": false,
+      "description": "One named MQTT connection.",
+      "properties": {
+        "clientId": {
+          "description": "",
+          "type": "string"
+        },
+        "keepaliveSeconds": {
+          "description": "",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "password": {
+          "$ref": "#/$defs/config-password"
+        },
+        "qos": {
+          "description": "",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "subscriptions": {
+          "$ref": "#/$defs/mqtt-subscriptions"
+        },
+        "tls": {
+          "$ref": "#/$defs/mqtt-tls"
+        },
+        "url": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "username": {
+          "description": "",
+          "type": "string"
+        },
+        "will": {
+          "$ref": "#/$defs/mqtt-will"
+        }
+      },
+      "required": [
+        "name",
+        "subscriptions",
+        "url"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "mqtt-broker"
+    },
+    "mqtt-brokers": {
+      "description": "MQTT broker definitions.",
+      "items": {
+        "$ref": "#/$defs/mqtt-broker"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "mqtt-brokers"
+    },
+    "mqtt-payload": {
+      "description": "Last-will payload.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "mqtt-payload"
+    },
+    "mqtt-subscription": {
+      "additionalProperties": false,
+      "description": "Topic filter and handler binding.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "topic": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "handler",
+        "topic"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "mqtt-subscription"
+    },
+    "mqtt-subscriptions": {
+      "description": "MQTT topic subscriptions.",
+      "items": {
+        "$ref": "#/$defs/mqtt-subscription"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 1,
+      "type": "array",
+      "x-cococo-xml-root": "mqtt-subscriptions"
+    },
+    "mqtt-tls": {
+      "additionalProperties": false,
+      "description": "MQTT TLS policy and installation bindings.",
+      "properties": {
+        "caCertPem": {
+          "$ref": "#/$defs/config-ca-cert"
+        },
+        "clientCertPem": {
+          "$ref": "#/$defs/config-client-cert"
+        },
+        "clientKeyPem": {
+          "$ref": "#/$defs/config-client-key"
+        },
+        "insecureSkipVerify": {
+          "description": "",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "caCertPem"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "mqtt-tls"
+    },
+    "mqtt-will": {
+      "additionalProperties": false,
+      "description": "MQTT last-will definition.",
+      "properties": {
+        "payload": {
+          "$ref": "#/$defs/mqtt-payload"
+        },
+        "qos": {
+          "description": "",
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "retain": {
+          "description": "",
+          "type": "boolean"
+        },
+        "topic": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "mqtt-will"
+    },
+    "on-message": {
+      "description": "Lua entry point for cloud invocation.",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "lua",
+      "x-cococo-xml-root": "on-message"
+    },
+    "opcua-auth": {
+      "additionalProperties": false,
+      "description": "OPC UA authentication policy.",
+      "properties": {
+        "mode": {
+          "description": "",
+          "enum": [
+            "anonymous",
+            "certificate",
+            "username"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "password": {
+          "$ref": "#/$defs/config-password"
+        },
+        "username": {
+          "description": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "opcua-auth"
+    },
+    "opcua-endpoint": {
+      "additionalProperties": false,
+      "description": "One named OPC UA endpoint.",
+      "properties": {
+        "auth": {
+          "$ref": "#/$defs/opcua-auth"
+        },
+        "endpoint": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "reconnectIntervalMs": {
+          "description": "",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "security": {
+          "$ref": "#/$defs/opcua-security"
+        },
+        "subscriptions": {
+          "$ref": "#/$defs/opcua-subscriptions"
+        }
+      },
+      "required": [
+        "endpoint",
+        "name",
+        "subscriptions"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "opcua-endpoint"
+    },
+    "opcua-endpoints": {
+      "description": "OPC UA endpoint definitions.",
+      "items": {
+        "$ref": "#/$defs/opcua-endpoint"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "opcua-endpoints"
+    },
+    "opcua-security": {
+      "additionalProperties": false,
+      "description": "OPC UA channel security policy.",
+      "properties": {
+        "clientCertPem": {
+          "$ref": "#/$defs/config-client-cert"
+        },
+        "clientKeyPem": {
+          "$ref": "#/$defs/config-client-key"
+        },
+        "mode": {
+          "description": "",
+          "enum": [
+            "none",
+            "sign",
+            "sign-and-encrypt"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "description": "",
+          "enum": [
+            "basic128-rsa15",
+            "basic256",
+            "basic256-sha256",
+            "none"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "policy"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "opcua-security"
+    },
+    "opcua-subscription": {
+      "additionalProperties": false,
+      "description": "Monitored node and handler binding.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "nodeId": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "queueSize": {
+          "description": "",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "samplingMs": {
+          "description": "",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "handler",
+        "nodeId"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "opcua-subscription"
+    },
+    "opcua-subscriptions": {
+      "description": "OPC UA monitored nodes.",
+      "items": {
+        "$ref": "#/$defs/opcua-subscription"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 1,
+      "type": "array",
+      "x-cococo-xml-root": "opcua-subscriptions"
+    },
+    "snmp-device": {
+      "additionalProperties": false,
+      "description": "One named SNMP device connection.",
+      "properties": {
+        "community": {
+          "$ref": "#/$defs/config-community"
+        },
+        "host": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "pollGroups": {
+          "$ref": "#/$defs/snmp-poll-groups"
+        },
+        "port": {
+          "description": "",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "retries": {
+          "description": "",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "timeoutMs": {
+          "description": "",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "v3": {
+          "$ref": "#/$defs/snmp-v3"
+        },
+        "version": {
+          "description": "",
+          "enum": [
+            "v2c",
+            "v3"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "host",
+        "name",
+        "pollGroups",
+        "version"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "snmp-device"
+    },
+    "snmp-devices": {
+      "description": "SNMP device definitions.",
+      "items": {
+        "$ref": "#/$defs/snmp-device"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "snmp-devices"
+    },
+    "snmp-oid": {
+      "additionalProperties": false,
+      "description": "Fixed OID read.",
+      "properties": {
+        "label": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "oid": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "oid"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "snmp-oid"
+    },
+    "snmp-poll": {
+      "additionalProperties": false,
+      "description": "One SNMP poll and handler binding.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "intervalMs": {
+          "description": "",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "oids": {
+          "items": {
+            "$ref": "#/$defs/snmp-oid"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "walkPrefixes": {
+          "items": {
+            "$ref": "#/$defs/snmp-walk"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "handler",
+        "intervalMs",
+        "name"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "snmp-poll"
+    },
+    "snmp-poll-groups": {
+      "description": "SNMP polling schedules.",
+      "items": {
+        "$ref": "#/$defs/snmp-poll"
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 1,
+      "type": "array",
+      "x-cococo-xml-root": "snmp-poll-groups"
+    },
+    "snmp-v3": {
+      "additionalProperties": false,
+      "description": "SNMPv3 identity and security bindings.",
+      "properties": {
+        "authKey": {
+          "$ref": "#/$defs/config-auth-key"
+        },
+        "authProtocol": {
+          "description": "",
+          "enum": [
+            "md5",
+            "sha1",
+            "sha224",
+            "sha256",
+            "sha384",
+            "sha512"
+          ],
+          "type": "string"
+        },
+        "contextName": {
+          "description": "",
+          "type": "string"
+        },
+        "privacyKey": {
+          "$ref": "#/$defs/config-privacy-key"
+        },
+        "privacyProtocol": {
+          "description": "",
+          "enum": [
+            "aes128",
+            "aes192",
+            "aes256",
+            "des"
+          ],
+          "type": "string"
+        },
+        "user": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "user"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "snmp-v3"
+    },
+    "snmp-walk": {
+      "additionalProperties": false,
+      "description": "OID subtree walk.",
+      "properties": {
+        "label": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "oid": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "oid"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "snmp-walk"
+    },
+    "tail": {
+      "additionalProperties": false,
+      "description": "File tail trigger.",
+      "properties": {
+        "handler": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "TAIL",
+          "type": "string"
+        },
+        "name": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "description": "",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "handler",
+        "kind",
+        "name",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "tail"
+    },
+    "triggers": {
+      "description": "Event sources wired to handlers.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/cron"
+          },
+          {
+            "$ref": "#/$defs/file-created"
+          },
+          {
+            "$ref": "#/$defs/file-deleted"
+          },
+          {
+            "$ref": "#/$defs/tail"
+          }
+        ]
+      },
+      "maxItems": 9223372036854775807,
+      "minItems": 0,
+      "type": "array",
+      "x-cococo-xml-root": "triggers"
+    }
+  },
+  "$ref": "#/$defs/edge-app",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-cococo-xml": {
+    "elements": {
+      "config-auth-key": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "auth-key"
+      },
+      "config-ca-cert": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "ca-cert"
+      },
+      "config-client-cert": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "client-cert"
+      },
+      "config-client-key": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "client-key"
+      },
+      "config-community": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "community"
+      },
+      "config-credential": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "credential"
+      },
+      "config-password": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "password"
+      },
+      "config-privacy-key": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "privacy-key"
+      },
+      "config-schema": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "json_text",
+            "pointer": ""
+          }
+        ],
+        "name": "config-schema"
+      },
+      "config-token": {
+        "attributes": [
+          {
+            "name": "config",
+            "value": {
+              "kind": "property",
+              "pointer": "/config"
+            }
+          }
+        ],
+        "content": [],
+        "name": "token"
+      },
+      "cron": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "schedule",
+            "value": {
+              "kind": "property",
+              "pointer": "/schedule"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "CRON"
+          }
+        ],
+        "name": "cron"
+      },
+      "description": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "description"
+      },
+      "edge-app": {
+        "attributes": [
+          {
+            "name": "active",
+            "value": {
+              "kind": "property",
+              "pointer": "/isActive"
+            }
+          },
+          {
+            "name": "format",
+            "value": {
+              "kind": "property",
+              "pointer": "/format"
+            }
+          },
+          {
+            "name": "handle",
+            "value": {
+              "kind": "property",
+              "pointer": "/handle"
+            }
+          },
+          {
+            "name": "log-level",
+            "value": {
+              "kind": "property",
+              "pointer": "/logLevel"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-schema",
+            "kind": "element",
+            "pointer": "/configSchema",
+            "repeated": false
+          },
+          {
+            "element": "description",
+            "kind": "element",
+            "pointer": "/description",
+            "repeated": false
+          },
+          {
+            "element": "exec-commands",
+            "kind": "element",
+            "pointer": "/execCommands",
+            "repeated": false
+          },
+          {
+            "element": "handlers",
+            "kind": "element",
+            "pointer": "/handlers",
+            "repeated": false
+          },
+          {
+            "element": "http-routes",
+            "kind": "element",
+            "pointer": "/httpRoutes",
+            "repeated": false
+          },
+          {
+            "element": "libraries",
+            "kind": "element",
+            "pointer": "/libraries",
+            "repeated": false
+          },
+          {
+            "element": "modbus-ports",
+            "kind": "element",
+            "pointer": "/modbusPorts",
+            "repeated": false
+          },
+          {
+            "element": "mqtt-brokers",
+            "kind": "element",
+            "pointer": "/mqttBrokers",
+            "repeated": false
+          },
+          {
+            "element": "on-message",
+            "kind": "element",
+            "pointer": "/onMessage",
+            "repeated": false
+          },
+          {
+            "element": "opcua-endpoints",
+            "kind": "element",
+            "pointer": "/opcuaEndpoints",
+            "repeated": false
+          },
+          {
+            "element": "snmp-devices",
+            "kind": "element",
+            "pointer": "/snmpDevices",
+            "repeated": false
+          },
+          {
+            "element": "triggers",
+            "kind": "element",
+            "pointer": "/triggers",
+            "repeated": false
+          }
+        ],
+        "name": "edge-app"
+      },
+      "exec-arg": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "arg"
+      },
+      "exec-command": {
+        "attributes": [
+          {
+            "name": "max-stdout-bytes",
+            "value": {
+              "kind": "property",
+              "pointer": "/maxStdoutBytes"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "timeout-ms",
+            "value": {
+              "kind": "property",
+              "pointer": "/timeoutMs"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "exec-arg",
+            "kind": "element",
+            "pointer": "/args",
+            "repeated": true
+          },
+          {
+            "element": "exec-env",
+            "kind": "element",
+            "pointer": "/env",
+            "repeated": true
+          },
+          {
+            "element": "exec-output",
+            "kind": "element",
+            "pointer": "/outputs",
+            "repeated": true
+          }
+        ],
+        "name": "command"
+      },
+      "exec-commands": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "exec-command",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "exec-commands"
+      },
+      "exec-env": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          }
+        ],
+        "name": "env"
+      },
+      "exec-output": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [],
+        "name": "output"
+      },
+      "file-created": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "pattern",
+            "value": {
+              "kind": "property",
+              "pointer": "/pattern"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "FILE_CREATED"
+          }
+        ],
+        "name": "file-created"
+      },
+      "file-deleted": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "pattern",
+            "value": {
+              "kind": "property",
+              "pointer": "/pattern"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "FILE_DELETED"
+          }
+        ],
+        "name": "file-deleted"
+      },
+      "handler": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/source"
+            }
+          }
+        ],
+        "name": "handler"
+      },
+      "handlers": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "handler",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "handlers"
+      },
+      "http-auth": {
+        "attributes": [
+          {
+            "name": "mode",
+            "value": {
+              "kind": "property",
+              "pointer": "/mode"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-credential",
+            "kind": "element",
+            "pointer": "/basicCredentials",
+            "repeated": true
+          },
+          {
+            "element": "config-token",
+            "kind": "element",
+            "pointer": "/bearerTokens",
+            "repeated": true
+          }
+        ],
+        "name": "auth"
+      },
+      "http-route": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "max-body-bytes",
+            "value": {
+              "kind": "property",
+              "pointer": "/maxBodyBytes"
+            }
+          },
+          {
+            "name": "method",
+            "value": {
+              "kind": "property",
+              "pointer": "/method"
+            }
+          },
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "timeout-ms",
+            "value": {
+              "kind": "property",
+              "pointer": "/timeoutMs"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "http-auth",
+            "kind": "element",
+            "pointer": "/auth",
+            "repeated": false
+          }
+        ],
+        "name": "route"
+      },
+      "http-routes": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "http-route",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "http-routes"
+      },
+      "libraries": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "library",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "libraries"
+      },
+      "library": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/source"
+            }
+          }
+        ],
+        "name": "library"
+      },
+      "modbus-poll": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "interval-ms",
+            "value": {
+              "kind": "property",
+              "pointer": "/intervalMs"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "modbus-read",
+            "kind": "element",
+            "pointer": "/reads",
+            "repeated": true
+          }
+        ],
+        "name": "poll"
+      },
+      "modbus-poll-groups": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "modbus-poll",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "poll-groups"
+      },
+      "modbus-port": {
+        "attributes": [
+          {
+            "name": "baud-rate",
+            "value": {
+              "kind": "property",
+              "pointer": "/baudRate"
+            }
+          },
+          {
+            "name": "data-bits",
+            "value": {
+              "kind": "property",
+              "pointer": "/dataBits"
+            }
+          },
+          {
+            "name": "host",
+            "value": {
+              "kind": "property",
+              "pointer": "/host"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "parity",
+            "value": {
+              "kind": "property",
+              "pointer": "/parity"
+            }
+          },
+          {
+            "name": "port",
+            "value": {
+              "kind": "property",
+              "pointer": "/port"
+            }
+          },
+          {
+            "name": "serial-path",
+            "value": {
+              "kind": "property",
+              "pointer": "/serialPath"
+            }
+          },
+          {
+            "name": "stop-bits",
+            "value": {
+              "kind": "property",
+              "pointer": "/stopBits"
+            }
+          },
+          {
+            "name": "transport",
+            "value": {
+              "kind": "property",
+              "pointer": "/transport"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "modbus-slaves",
+            "kind": "element",
+            "pointer": "/slaves",
+            "repeated": false
+          }
+        ],
+        "name": "port"
+      },
+      "modbus-ports": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "modbus-port",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "modbus-ports"
+      },
+      "modbus-read": {
+        "attributes": [
+          {
+            "name": "address",
+            "value": {
+              "kind": "property",
+              "pointer": "/address"
+            }
+          },
+          {
+            "name": "byte-order",
+            "value": {
+              "kind": "property",
+              "pointer": "/byteOrder"
+            }
+          },
+          {
+            "name": "function",
+            "value": {
+              "kind": "property",
+              "pointer": "/function"
+            }
+          },
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "quantity",
+            "value": {
+              "kind": "property",
+              "pointer": "/quantity"
+            }
+          },
+          {
+            "name": "scale",
+            "value": {
+              "kind": "property",
+              "pointer": "/scale"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          },
+          {
+            "name": "word-order",
+            "value": {
+              "kind": "property",
+              "pointer": "/wordOrder"
+            }
+          }
+        ],
+        "content": [],
+        "name": "read"
+      },
+      "modbus-slave": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "unit-id",
+            "value": {
+              "kind": "property",
+              "pointer": "/unitId"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "modbus-poll-groups",
+            "kind": "element",
+            "pointer": "/pollGroups",
+            "repeated": false
+          }
+        ],
+        "name": "slave"
+      },
+      "modbus-slaves": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "modbus-slave",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "slaves"
+      },
+      "mqtt-broker": {
+        "attributes": [
+          {
+            "name": "client-id",
+            "value": {
+              "kind": "property",
+              "pointer": "/clientId"
+            }
+          },
+          {
+            "name": "keepalive-seconds",
+            "value": {
+              "kind": "property",
+              "pointer": "/keepaliveSeconds"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "qos",
+            "value": {
+              "kind": "property",
+              "pointer": "/qos"
+            }
+          },
+          {
+            "name": "url",
+            "value": {
+              "kind": "property",
+              "pointer": "/url"
+            }
+          },
+          {
+            "name": "username",
+            "value": {
+              "kind": "property",
+              "pointer": "/username"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-password",
+            "kind": "element",
+            "pointer": "/password",
+            "repeated": false
+          },
+          {
+            "element": "mqtt-subscriptions",
+            "kind": "element",
+            "pointer": "/subscriptions",
+            "repeated": false
+          },
+          {
+            "element": "mqtt-tls",
+            "kind": "element",
+            "pointer": "/tls",
+            "repeated": false
+          },
+          {
+            "element": "mqtt-will",
+            "kind": "element",
+            "pointer": "/will",
+            "repeated": false
+          }
+        ],
+        "name": "broker"
+      },
+      "mqtt-brokers": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "mqtt-broker",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "mqtt-brokers"
+      },
+      "mqtt-payload": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "payload"
+      },
+      "mqtt-subscription": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "topic",
+            "value": {
+              "kind": "property",
+              "pointer": "/topic"
+            }
+          }
+        ],
+        "content": [],
+        "name": "subscription"
+      },
+      "mqtt-subscriptions": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "mqtt-subscription",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "subscriptions"
+      },
+      "mqtt-tls": {
+        "attributes": [
+          {
+            "name": "insecure-skip-verify",
+            "value": {
+              "kind": "property",
+              "pointer": "/insecureSkipVerify"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-ca-cert",
+            "kind": "element",
+            "pointer": "/caCertPem",
+            "repeated": false
+          },
+          {
+            "element": "config-client-cert",
+            "kind": "element",
+            "pointer": "/clientCertPem",
+            "repeated": false
+          },
+          {
+            "element": "config-client-key",
+            "kind": "element",
+            "pointer": "/clientKeyPem",
+            "repeated": false
+          }
+        ],
+        "name": "tls"
+      },
+      "mqtt-will": {
+        "attributes": [
+          {
+            "name": "qos",
+            "value": {
+              "kind": "property",
+              "pointer": "/qos"
+            }
+          },
+          {
+            "name": "retain",
+            "value": {
+              "kind": "property",
+              "pointer": "/retain"
+            }
+          },
+          {
+            "name": "topic",
+            "value": {
+              "kind": "property",
+              "pointer": "/topic"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "mqtt-payload",
+            "kind": "element",
+            "pointer": "/payload",
+            "repeated": false
+          }
+        ],
+        "name": "will"
+      },
+      "on-message": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "on-message"
+      },
+      "opcua-auth": {
+        "attributes": [
+          {
+            "name": "mode",
+            "value": {
+              "kind": "property",
+              "pointer": "/mode"
+            }
+          },
+          {
+            "name": "username",
+            "value": {
+              "kind": "property",
+              "pointer": "/username"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-password",
+            "kind": "element",
+            "pointer": "/password",
+            "repeated": false
+          }
+        ],
+        "name": "auth"
+      },
+      "opcua-endpoint": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "reconnect-interval-ms",
+            "value": {
+              "kind": "property",
+              "pointer": "/reconnectIntervalMs"
+            }
+          },
+          {
+            "name": "url",
+            "value": {
+              "kind": "property",
+              "pointer": "/endpoint"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "opcua-auth",
+            "kind": "element",
+            "pointer": "/auth",
+            "repeated": false
+          },
+          {
+            "element": "opcua-security",
+            "kind": "element",
+            "pointer": "/security",
+            "repeated": false
+          },
+          {
+            "element": "opcua-subscriptions",
+            "kind": "element",
+            "pointer": "/subscriptions",
+            "repeated": false
+          }
+        ],
+        "name": "endpoint"
+      },
+      "opcua-endpoints": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "opcua-endpoint",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "opcua-endpoints"
+      },
+      "opcua-security": {
+        "attributes": [
+          {
+            "name": "mode",
+            "value": {
+              "kind": "property",
+              "pointer": "/mode"
+            }
+          },
+          {
+            "name": "policy",
+            "value": {
+              "kind": "property",
+              "pointer": "/policy"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-client-cert",
+            "kind": "element",
+            "pointer": "/clientCertPem",
+            "repeated": false
+          },
+          {
+            "element": "config-client-key",
+            "kind": "element",
+            "pointer": "/clientKeyPem",
+            "repeated": false
+          }
+        ],
+        "name": "security"
+      },
+      "opcua-subscription": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "node-id",
+            "value": {
+              "kind": "property",
+              "pointer": "/nodeId"
+            }
+          },
+          {
+            "name": "queue-size",
+            "value": {
+              "kind": "property",
+              "pointer": "/queueSize"
+            }
+          },
+          {
+            "name": "sampling-ms",
+            "value": {
+              "kind": "property",
+              "pointer": "/samplingMs"
+            }
+          }
+        ],
+        "content": [],
+        "name": "subscription"
+      },
+      "opcua-subscriptions": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "opcua-subscription",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "subscriptions"
+      },
+      "snmp-device": {
+        "attributes": [
+          {
+            "name": "host",
+            "value": {
+              "kind": "property",
+              "pointer": "/host"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "port",
+            "value": {
+              "kind": "property",
+              "pointer": "/port"
+            }
+          },
+          {
+            "name": "retries",
+            "value": {
+              "kind": "property",
+              "pointer": "/retries"
+            }
+          },
+          {
+            "name": "timeout-ms",
+            "value": {
+              "kind": "property",
+              "pointer": "/timeoutMs"
+            }
+          },
+          {
+            "name": "version",
+            "value": {
+              "kind": "property",
+              "pointer": "/version"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-community",
+            "kind": "element",
+            "pointer": "/community",
+            "repeated": false
+          },
+          {
+            "element": "snmp-poll-groups",
+            "kind": "element",
+            "pointer": "/pollGroups",
+            "repeated": false
+          },
+          {
+            "element": "snmp-v3",
+            "kind": "element",
+            "pointer": "/v3",
+            "repeated": false
+          }
+        ],
+        "name": "device"
+      },
+      "snmp-devices": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "snmp-device",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "snmp-devices"
+      },
+      "snmp-oid": {
+        "attributes": [
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/oid"
+            }
+          }
+        ],
+        "content": [],
+        "name": "oid"
+      },
+      "snmp-poll": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "interval-ms",
+            "value": {
+              "kind": "property",
+              "pointer": "/intervalMs"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "snmp-oid",
+            "kind": "element",
+            "pointer": "/oids",
+            "repeated": true
+          },
+          {
+            "element": "snmp-walk",
+            "kind": "element",
+            "pointer": "/walkPrefixes",
+            "repeated": true
+          }
+        ],
+        "name": "poll"
+      },
+      "snmp-poll-groups": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "snmp-poll",
+            "kind": "element",
+            "pointer": "",
+            "repeated": true
+          }
+        ],
+        "name": "poll-groups"
+      },
+      "snmp-v3": {
+        "attributes": [
+          {
+            "name": "auth-protocol",
+            "value": {
+              "kind": "property",
+              "pointer": "/authProtocol"
+            }
+          },
+          {
+            "name": "context-name",
+            "value": {
+              "kind": "property",
+              "pointer": "/contextName"
+            }
+          },
+          {
+            "name": "privacy-protocol",
+            "value": {
+              "kind": "property",
+              "pointer": "/privacyProtocol"
+            }
+          },
+          {
+            "name": "user",
+            "value": {
+              "kind": "property",
+              "pointer": "/user"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "config-auth-key",
+            "kind": "element",
+            "pointer": "/authKey",
+            "repeated": false
+          },
+          {
+            "element": "config-privacy-key",
+            "kind": "element",
+            "pointer": "/privacyKey",
+            "repeated": false
+          }
+        ],
+        "name": "v3"
+      },
+      "snmp-walk": {
+        "attributes": [
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/oid"
+            }
+          }
+        ],
+        "content": [],
+        "name": "walk"
+      },
+      "tail": {
+        "attributes": [
+          {
+            "name": "handler",
+            "value": {
+              "kind": "property",
+              "pointer": "/handler"
+            }
+          },
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "TAIL"
+          }
+        ],
+        "name": "tail"
+      },
+      "triggers": {
+        "attributes": [],
+        "content": [
+          {
+            "discriminator": "/kind",
+            "kind": "choice",
+            "pointer": "",
+            "repeated": true,
+            "variants": {
+              "CRON": "cron",
+              "FILE_CREATED": "file-created",
+              "FILE_DELETED": "file-deleted",
+              "TAIL": "tail"
+            }
+          }
+        ],
+        "name": "triggers"
+      }
+    },
+    "format": "cococo-xml-bindings/1",
+    "root": "edge-app"
+  }
+}

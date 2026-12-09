@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "cococo-workspace-source/1"
+    },
+    "serverLua": {
+      "format": "lua",
+      "type": "string",
+      "x-cococo-test-contract": "lua-normal.testing.json"
+    },
+    "sourceXML": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "sourceXML",
+    "serverLua"
+  ],
+  "type": "object"
+}

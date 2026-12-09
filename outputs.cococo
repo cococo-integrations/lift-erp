@@ -1,0 +1,24 @@
+output "integration_id" {
+  type = "identity<integration>"
+  value = integration.lift_erp.id
+}
+output "definition_id" {
+  type = "identity<integration_definition>"
+  value = integration_definition.v0_1_16.id
+}
+output "device_id" {
+  type = "identity<device>"
+  value = device.lift_api.id
+}
+output "network_id" {
+  type = "identity<network>"
+  value = network.lift.id
+}
+output "instance_id" {
+  type = "identity<integration_instance>"
+  value = integration_instance.lift.id
+}
+output "service_account_id" {
+  type = "identity<service_account>"
+  value = service_account.lift.id
+}

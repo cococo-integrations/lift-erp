@@ -1,0 +1,3206 @@
+{
+  "$defs": {
+    "agent": {
+      "additionalProperties": false,
+      "description": "Hands a goal to an AI assistant when one is configured, with a manual fallback for users without one. Use it where an assistant can help, such as drafting or reviewing",
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "goal": {
+          "$ref": "#/$defs/goal"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "agent",
+          "type": "string"
+        },
+        "manualFallback": {
+          "$ref": "#/$defs/manual-fallback"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "goal",
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "agent"
+    },
+    "all": {
+      "additionalProperties": false,
+      "description": "Condition that holds when every child condition holds",
+      "properties": {
+        "conditions": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/all"
+              },
+              {
+                "$ref": "#/$defs/any"
+              },
+              {
+                "$ref": "#/$defs/eq"
+              },
+              {
+                "$ref": "#/$defs/exists"
+              },
+              {
+                "$ref": "#/$defs/gt"
+              },
+              {
+                "$ref": "#/$defs/gte"
+              },
+              {
+                "$ref": "#/$defs/lt"
+              },
+              {
+                "$ref": "#/$defs/lte"
+              },
+              {
+                "$ref": "#/$defs/neq"
+              },
+              {
+                "$ref": "#/$defs/not"
+              }
+            ]
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "kind": {
+          "const": "all",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "all"
+    },
+    "any": {
+      "additionalProperties": false,
+      "description": "Condition that holds when at least one child condition holds",
+      "properties": {
+        "conditions": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/all"
+              },
+              {
+                "$ref": "#/$defs/any"
+              },
+              {
+                "$ref": "#/$defs/eq"
+              },
+              {
+                "$ref": "#/$defs/exists"
+              },
+              {
+                "$ref": "#/$defs/gt"
+              },
+              {
+                "$ref": "#/$defs/gte"
+              },
+              {
+                "$ref": "#/$defs/lt"
+              },
+              {
+                "$ref": "#/$defs/lte"
+              },
+              {
+                "$ref": "#/$defs/neq"
+              },
+              {
+                "$ref": "#/$defs/not"
+              }
+            ]
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "kind": {
+          "const": "any",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "any"
+    },
+    "arg": {
+      "additionalProperties": false,
+      "description": "One GraphQL variable: a typed literal, or a reference to an input or state value",
+      "properties": {
+        "element": {
+          "const": "arg",
+          "type": "string"
+        },
+        "name": {
+          "description": "Variable name. Required inside `variables` and `object`; omitted for items in an `array`.",
+          "type": "string"
+        },
+        "ref": {
+          "description": "A `$.state` or `$.inputs` path whose value is passed with its type preserved. Cannot be combined with `value`.",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "text"
+        },
+        "type": {
+          "description": "Type of the literal; the default is `string`. A `null` literal has no value.",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "A literal value. Alternatively, write the literal as the element's text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "arg"
+    },
+    "array": {
+      "additionalProperties": false,
+      "description": "A list value within `variables`",
+      "properties": {
+        "element": {
+          "const": "array",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/arg"
+              },
+              {
+                "$ref": "#/$defs/array"
+              },
+              {
+                "$ref": "#/$defs/object"
+              }
+            ]
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "name": {
+          "description": "Name of the array within the enclosing `variables` or `object`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "array"
+    },
+    "assert": {
+      "additionalProperties": false,
+      "description": "Holds the one condition an invariant requires",
+      "properties": {
+        "conditions": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/all"
+              },
+              {
+                "$ref": "#/$defs/any"
+              },
+              {
+                "$ref": "#/$defs/eq"
+              },
+              {
+                "$ref": "#/$defs/exists"
+              },
+              {
+                "$ref": "#/$defs/gt"
+              },
+              {
+                "$ref": "#/$defs/gte"
+              },
+              {
+                "$ref": "#/$defs/lt"
+              },
+              {
+                "$ref": "#/$defs/lte"
+              },
+              {
+                "$ref": "#/$defs/neq"
+              },
+              {
+                "$ref": "#/$defs/not"
+              }
+            ]
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "conditions"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "assert"
+    },
+    "body": {
+      "description": "Text shown on the stage. Supports `{{ }}` interpolation of inputs and state",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "body"
+    },
+    "capture": {
+      "additionalProperties": false,
+      "description": "Copies a value from the response into Journey state for later stages",
+      "properties": {
+        "key": {
+          "description": "State key the captured value is written to.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path into the response data. The value keeps its JSON type.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "capture"
+    },
+    "check": {
+      "description": "One checklist item shown on the stage. Guidance only; the user does not have to tick it",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "check"
+    },
+    "document": {
+      "description": "The GraphQL operation the stage runs, usually inside CDATA",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "document"
+    },
+    "domain": {
+      "description": "A business domain the journey belongs to. Domains narrow who it is offered to, but never grant permissions",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "domain"
+    },
+    "done": {
+      "additionalProperties": false,
+      "description": "The final stage. Shows closing text and an optional checklist, and clears the user's saved progress. Every Journey ends with one",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "checklist": {
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "done",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "done"
+    },
+    "eq": {
+      "additionalProperties": false,
+      "description": "Condition that holds when the value at `path` equals `value`",
+      "properties": {
+        "kind": {
+          "const": "eq",
+          "type": "string"
+        },
+        "path": {
+          "description": "The `$.state` or `$.inputs` path to test.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of `value`. Set it when comparing typed answers; the default is `string`.",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Value to compare against. Required, except with `type=\"null\"`; use `exists` to test whether a value is present.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "eq"
+    },
+    "equals": {
+      "additionalProperties": false,
+      "description": "The value a `wait-for` stage waits for",
+      "properties": {
+        "text": {
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "text"
+        },
+        "type": {
+          "description": "Type of `value`; the default is `string`.",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Value the `path` must equal for the wait to finish. Alternatively, write it as the element's text.",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-cococo-xml-root": "equals"
+    },
+    "execute": {
+      "additionalProperties": false,
+      "description": "Runs a GraphQL operation when the user presses its button, usually a mutation that saves or changes data. It can capture and reveal values from the response, such as a new record's ID",
+      "properties": {
+        "capture": {
+          "items": {
+            "$ref": "#/$defs/capture"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "description": {
+          "description": "Text shown on the button that runs the operation.",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/document"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "execute",
+          "type": "string"
+        },
+        "mutating": {
+          "description": "Makes the CoCoCo app ask the user to confirm before sending. Required as `true` when the document is a mutation; optional for a query.",
+          "type": "boolean"
+        },
+        "reveal": {
+          "items": {
+            "$ref": "#/$defs/reveal"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        },
+        "variables": {
+          "$ref": "#/$defs/variables"
+        }
+      },
+      "required": [
+        "document",
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "execute"
+    },
+    "exists": {
+      "additionalProperties": false,
+      "description": "Condition that holds when the value at `path` is present and not null; an empty string still exists",
+      "properties": {
+        "kind": {
+          "const": "exists",
+          "type": "string"
+        },
+        "path": {
+          "description": "The `$.state` or `$.inputs` path to test.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Set to `false` to test that the value is absent. Defaults to `true`.",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "exists"
+    },
+    "fetch": {
+      "additionalProperties": false,
+      "description": "Runs a GraphQL read when the stage opens, captures values from the response into state, and continues once it succeeds. Use it to load data that later stages need",
+      "properties": {
+        "capture": {
+          "items": {
+            "$ref": "#/$defs/capture"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "description": {
+          "description": "Text shown while the data loads.",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/document"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "fetch",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        },
+        "variables": {
+          "$ref": "#/$defs/variables"
+        }
+      },
+      "required": [
+        "document",
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "fetch"
+    },
+    "field": {
+      "additionalProperties": false,
+      "description": "A question on a form stage. The answer is written to Journey state under its `key`",
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "defaultValue": {
+          "description": "Initial value, written to state the first time the stage shows if the key has no value yet. For a `choice` field it must be one of the option values; for a `date` field it is an ISO date such as `2026-09-29`.",
+          "type": "string"
+        },
+        "help": {
+          "description": "Short explanation shown under the field.",
+          "type": "string"
+        },
+        "key": {
+          "description": "State key the answer is written to, read as `$.state.<key>`.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Type of control, which also sets the type of the answer.",
+          "enum": [
+            "text",
+            "multiline",
+            "number",
+            "toggle",
+            "choice",
+            "date",
+            "resourcePicker"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "description": "Label shown to the user.",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "placeholder": {
+          "description": "Hint text shown inside the empty field.",
+          "type": "string"
+        },
+        "required": {
+          "description": "Set to `true` to require an answer before the user can continue.",
+          "type": "boolean"
+        },
+        "resourceType": {
+          "description": "The kind of record to pick. Required when `kind` is `resourcePicker`.",
+          "enum": [
+            "customer",
+            "order",
+            "job",
+            "workcenter"
+          ],
+          "type": "string"
+        },
+        "validation": {
+          "$ref": "#/$defs/validation"
+        }
+      },
+      "required": [
+        "key",
+        "kind",
+        "label"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "field"
+    },
+    "form": {
+      "additionalProperties": false,
+      "description": "Asks the user for a known set of answers, such as a name, a quantity or a date. Each field writes its answer to Journey state for later stages",
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "form",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "form"
+    },
+    "goal": {
+      "description": "What the AI assistant should achieve in an `agent` stage",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "goal"
+    },
+    "gt": {
+      "additionalProperties": false,
+      "description": "Condition that holds when the value at `path` is greater than `value`",
+      "properties": {
+        "kind": {
+          "const": "gt",
+          "type": "string"
+        },
+        "path": {
+          "description": "The `$.state` or `$.inputs` path to test.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of `value`: `number`, or `string` (the default).",
+          "enum": [
+            "string",
+            "number"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Number or text to compare against.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "gt"
+    },
+    "gte": {
+      "additionalProperties": false,
+      "description": "Condition that holds when the value at `path` is greater than or equal to `value`",
+      "properties": {
+        "kind": {
+          "const": "gte",
+          "type": "string"
+        },
+        "path": {
+          "description": "The `$.state` or `$.inputs` path to test.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of `value`: `number`, or `string` (the default).",
+          "enum": [
+            "string",
+            "number"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Number or text to compare against.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "gte"
+    },
+    "hint": {
+      "additionalProperties": false,
+      "description": "Context for an AI assistant about this stage. It does not set up an assistant by itself",
+      "properties": {
+        "canSuggest": {
+          "description": "On form stages, lets an AI assistant propose values for the whole form, where one is configured.",
+          "type": "boolean"
+        },
+        "context": {
+          "minLength": 0,
+          "type": "string",
+          "x-cococo-language": "text"
+        }
+      },
+      "type": "object",
+      "x-cococo-xml-root": "hint"
+    },
+    "info": {
+      "additionalProperties": false,
+      "description": "Shows text and an optional checklist, then lets the user continue. Use it for instructions, context or a summary part-way through a process",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "checklist": {
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "info",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "info"
+    },
+    "input": {
+      "additionalProperties": false,
+      "description": "Read-only context supplied when the journey is launched, such as the customer it concerns. Read it as `$.inputs.<key>`",
+      "properties": {
+        "key": {
+          "description": "Launch-context key, read as `$.inputs.<key>`.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "`text`, or `resource` for a reference to a record.",
+          "enum": [
+            "text",
+            "resource"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "description": "Label describing the input.",
+          "type": "string"
+        },
+        "required": {
+          "description": "Set to `true` when the journey cannot start without this input.",
+          "type": "boolean"
+        },
+        "resourceType": {
+          "description": "The kind of record. Required when `kind` is `resource`.",
+          "enum": [
+            "customer",
+            "order",
+            "job",
+            "workcenter"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "kind",
+        "label"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "input"
+    },
+    "invariant": {
+      "additionalProperties": false,
+      "description": "A rule the process must always satisfy, such as a count staying positive. It documents intent; it is not a permission check",
+      "properties": {
+        "assert": {
+          "$ref": "#/$defs/assert"
+        },
+        "description": {
+          "description": "Plain-language statement of the obligation.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Identifier for the obligation, unique within the journey.",
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        }
+      },
+      "required": [
+        "assert",
+        "id"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "invariant"
+    },
+    "journey": {
+      "additionalProperties": false,
+      "description": "The root element: a guided process made of ordered stages",
+      "properties": {
+        "estimatedMinutes": {
+          "description": "Approximate time to complete, in whole minutes.",
+          "type": "integer"
+        },
+        "icon": {
+          "description": "Icon shown with the journey. Defaults to `generic`.",
+          "enum": [
+            "device",
+            "network",
+            "customer",
+            "order",
+            "job",
+            "note",
+            "wrench",
+            "check",
+            "flag",
+            "generic"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "description": "Stable handle for the journey, unique on the instance. Saved progress refers to it, so choose it before publishing.",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/input"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "invariants": {
+          "items": {
+            "$ref": "#/$defs/invariant"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "knowledgeCaptureTemplate": {
+          "$ref": "#/$defs/knowledge-capture"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/output"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "requiredDomains": {
+          "items": {
+            "$ref": "#/$defs/domain"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/agent"
+              },
+              {
+                "$ref": "#/$defs/done"
+              },
+              {
+                "$ref": "#/$defs/execute"
+              },
+              {
+                "$ref": "#/$defs/fetch"
+              },
+              {
+                "$ref": "#/$defs/form"
+              },
+              {
+                "$ref": "#/$defs/info"
+              },
+              {
+                "$ref": "#/$defs/query-pick"
+              },
+              {
+                "$ref": "#/$defs/schema-form"
+              },
+              {
+                "$ref": "#/$defs/wait-for"
+              }
+            ]
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 1,
+          "type": "array"
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        },
+        "title": {
+          "description": "Name shown to users.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "steps",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "journey"
+    },
+    "knowledge-capture": {
+      "description": "A template for a note built from the run's data, which the user can edit and copy at the end",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "knowledge-capture"
+    },
+    "lt": {
+      "additionalProperties": false,
+      "description": "Condition that holds when the value at `path` is less than `value`",
+      "properties": {
+        "kind": {
+          "const": "lt",
+          "type": "string"
+        },
+        "path": {
+          "description": "The `$.state` or `$.inputs` path to test.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of `value`: `number`, or `string` (the default).",
+          "enum": [
+            "string",
+            "number"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Number or text to compare against.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "lt"
+    },
+    "lte": {
+      "additionalProperties": false,
+      "description": "Condition that holds when the value at `path` is less than or equal to `value`",
+      "properties": {
+        "kind": {
+          "const": "lte",
+          "type": "string"
+        },
+        "path": {
+          "description": "The `$.state` or `$.inputs` path to test.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of `value`: `number`, or `string` (the default).",
+          "enum": [
+            "string",
+            "number"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Number or text to compare against.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "lte"
+    },
+    "manual-fallback": {
+      "additionalProperties": false,
+      "description": "Fallback for runners without an assistant",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "checklist": {
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "manual-fallback"
+    },
+    "neq": {
+      "additionalProperties": false,
+      "description": "Condition that holds when the value at `path` does not equal `value`",
+      "properties": {
+        "kind": {
+          "const": "neq",
+          "type": "string"
+        },
+        "path": {
+          "description": "The `$.state` or `$.inputs` path to test.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of `value`. Set it when comparing typed answers; the default is `string`.",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Value to compare against. Required, except with `type=\"null\"`; use `exists` to test whether a value is present.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "neq"
+    },
+    "not": {
+      "additionalProperties": false,
+      "description": "Condition that holds when its single child condition does not",
+      "properties": {
+        "conditions": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/all"
+              },
+              {
+                "$ref": "#/$defs/any"
+              },
+              {
+                "$ref": "#/$defs/eq"
+              },
+              {
+                "$ref": "#/$defs/exists"
+              },
+              {
+                "$ref": "#/$defs/gt"
+              },
+              {
+                "$ref": "#/$defs/gte"
+              },
+              {
+                "$ref": "#/$defs/lt"
+              },
+              {
+                "$ref": "#/$defs/lte"
+              },
+              {
+                "$ref": "#/$defs/neq"
+              },
+              {
+                "$ref": "#/$defs/not"
+              }
+            ]
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "const": "not",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conditions",
+        "kind"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "not"
+    },
+    "object": {
+      "additionalProperties": false,
+      "description": "A nested object value within `variables`",
+      "properties": {
+        "element": {
+          "const": "object",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/arg"
+              },
+              {
+                "$ref": "#/$defs/array"
+              },
+              {
+                "$ref": "#/$defs/object"
+              }
+            ]
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "name": {
+          "description": "Name of the object within the enclosing `variables` or `object`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "object"
+    },
+    "option": {
+      "additionalProperties": false,
+      "description": "One choice in a `choice` field",
+      "properties": {
+        "detail": {
+          "description": "Optional secondary text shown under the label.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Text shown for the choice.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value written to state when this choice is selected.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "option"
+    },
+    "output": {
+      "additionalProperties": false,
+      "description": "A value the journey hands back when it finishes, read from `$.state.<key>`. A journey task sends these to complete the task",
+      "properties": {
+        "key": {
+          "description": "State key whose value when the journey finishes is the output, read as `$.state.<key>`.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "`text`, `number`, `boolean`, `resource` for a reference to a record, or `json` for any value.",
+          "enum": [
+            "text",
+            "number",
+            "boolean",
+            "resource",
+            "json"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "description": "Label describing the output.",
+          "type": "string"
+        },
+        "required": {
+          "description": "Set to `true` when every finished run must produce this output. A stage must write its key.",
+          "type": "boolean"
+        },
+        "resourceType": {
+          "description": "The kind of record. Required when `kind` is `resource`.",
+          "enum": [
+            "customer",
+            "order",
+            "job",
+            "workcenter"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "kind",
+        "label"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "output"
+    },
+    "query-pick": {
+      "additionalProperties": false,
+      "description": "Runs a GraphQL read and shows the results as a list for the user to choose from; the chosen item's values are captured into state. Use it to select a customer, job or other record",
+      "properties": {
+        "capture": {
+          "items": {
+            "$ref": "#/$defs/capture"
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        },
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "description": {
+          "description": "Text shown above the list of results.",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/document"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "queryPick",
+          "type": "string"
+        },
+        "labelPath": {
+          "description": "Path, relative to each result, to the label shown for it.",
+          "type": "string"
+        },
+        "listPath": {
+          "description": "Path into the response data to the list of results.",
+          "type": "string"
+        },
+        "sublabelPath": {
+          "description": "Optional path, relative to each result, to a secondary line of text.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        },
+        "variables": {
+          "$ref": "#/$defs/variables"
+        }
+      },
+      "required": [
+        "document",
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "query-pick"
+    },
+    "reveal": {
+      "additionalProperties": false,
+      "description": "Shows a captured value to the user after the stage runs, such as a new record's ID",
+      "properties": {
+        "copyable": {
+          "description": "Set to `true` to offer a copy button.",
+          "type": "boolean"
+        },
+        "key": {
+          "description": "State key of the captured value to show.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Label shown with the value.",
+          "type": "string"
+        },
+        "monospaced": {
+          "description": "Set to `true` to show the value in a fixed-width font, which suits identifiers.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "reveal"
+    },
+    "schema": {
+      "description": "An inline form schema: prefer a schema root in urn:cococo:json-schema:1; JSON text or CDATA remains accepted",
+      "type": "object",
+      "x-cococo-language": "jsonSchema",
+      "x-cococo-xml-root": "schema"
+    },
+    "schema-form": {
+      "additionalProperties": false,
+      "description": "Builds a form from a JSON Schema, written inline or captured from an API earlier in the Journey. Use it for nested or typed configuration, or when the fields are only known at runtime",
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "kind": {
+          "const": "schemaForm",
+          "type": "string"
+        },
+        "outputKey": {
+          "description": "When set, the whole form is written as one object to `$.state.<outputKey>`. Otherwise each top-level property is written to its own state key.",
+          "type": "string"
+        },
+        "schema": {
+          "$ref": "#/$defs/schema"
+        },
+        "schemaReference": {
+          "description": "A `$.` path to a schema captured earlier in the Journey. Alternatively, write the schema inline as a `schema` child; use one or the other.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "schema-form"
+    },
+    "summary": {
+      "description": "A short description of the journey",
+      "minLength": 0,
+      "type": "string",
+      "x-cococo-language": "text",
+      "x-cococo-xml-root": "summary"
+    },
+    "validation": {
+      "additionalProperties": false,
+      "description": "Extra rules a field's answer must meet: a pattern for text, or a range for numbers",
+      "properties": {
+        "max": {
+          "description": "Highest allowed value, for number fields.",
+          "type": "number"
+        },
+        "min": {
+          "description": "Lowest allowed value, for number fields.",
+          "type": "number"
+        },
+        "pattern": {
+          "description": "Regular expression the whole value must match, for text and multiline fields. Empty values pass; use `required` to demand an answer.",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-cococo-xml-root": "validation"
+    },
+    "variables": {
+      "additionalProperties": false,
+      "description": "The GraphQL variables sent with the stage's `document`",
+      "properties": {
+        "entries": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/arg"
+              },
+              {
+                "$ref": "#/$defs/array"
+              },
+              {
+                "$ref": "#/$defs/object"
+              }
+            ]
+          },
+          "maxItems": 9223372036854775807,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "x-cococo-xml-root": "variables"
+    },
+    "wait-for": {
+      "additionalProperties": false,
+      "description": "Repeatedly runs a GraphQL read until a value in the response equals an expected result, or until it times out. Use it to wait for a job to finish or a status to change; checking only continues while the Journey is open",
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/when"
+        },
+        "description": {
+          "description": "Text shown while waiting.",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/document"
+        },
+        "equals": {
+          "$ref": "#/$defs/equals"
+        },
+        "hint": {
+          "$ref": "#/$defs/hint"
+        },
+        "id": {
+          "description": "Stable identifier, unique within the journey. Saved progress refers to it, so avoid renaming it after publishing.",
+          "type": "string"
+        },
+        "intervalSeconds": {
+          "description": "Seconds between checks. Defaults to 3.",
+          "type": "number"
+        },
+        "kind": {
+          "const": "waitFor",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path into the response data whose value must equal the `equals` value.",
+          "type": "string"
+        },
+        "timeoutSeconds": {
+          "description": "Seconds before the stage stops waiting and offers a retry. Defaults to 120.",
+          "type": "number"
+        },
+        "title": {
+          "description": "Heading shown for this stage.",
+          "type": "string"
+        },
+        "variables": {
+          "$ref": "#/$defs/variables"
+        }
+      },
+      "required": [
+        "document",
+        "equals",
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "wait-for"
+    },
+    "when": {
+      "additionalProperties": false,
+      "description": "Holds the one condition that decides whether a stage or field takes part",
+      "properties": {
+        "conditions": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/all"
+              },
+              {
+                "$ref": "#/$defs/any"
+              },
+              {
+                "$ref": "#/$defs/eq"
+              },
+              {
+                "$ref": "#/$defs/exists"
+              },
+              {
+                "$ref": "#/$defs/gt"
+              },
+              {
+                "$ref": "#/$defs/gte"
+              },
+              {
+                "$ref": "#/$defs/lt"
+              },
+              {
+                "$ref": "#/$defs/lte"
+              },
+              {
+                "$ref": "#/$defs/neq"
+              },
+              {
+                "$ref": "#/$defs/not"
+              }
+            ]
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "conditions"
+      ],
+      "type": "object",
+      "x-cococo-xml-root": "when"
+    }
+  },
+  "$ref": "#/$defs/journey",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-cococo-xml": {
+    "elements": {
+      "agent": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "agent"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "goal",
+            "kind": "element",
+            "pointer": "/goal",
+            "repeated": false
+          },
+          {
+            "element": "manual-fallback",
+            "kind": "element",
+            "pointer": "/manualFallback",
+            "repeated": false
+          }
+        ],
+        "name": "agent"
+      },
+      "all": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "all"
+          },
+          {
+            "discriminator": "/kind",
+            "kind": "choice",
+            "pointer": "/conditions",
+            "repeated": true,
+            "variants": {
+              "all": "all",
+              "any": "any",
+              "eq": "eq",
+              "exists": "exists",
+              "gt": "gt",
+              "gte": "gte",
+              "lt": "lt",
+              "lte": "lte",
+              "neq": "neq",
+              "not": "not"
+            }
+          }
+        ],
+        "name": "all"
+      },
+      "any": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "any"
+          },
+          {
+            "discriminator": "/kind",
+            "kind": "choice",
+            "pointer": "/conditions",
+            "repeated": true,
+            "variants": {
+              "all": "all",
+              "any": "any",
+              "eq": "eq",
+              "exists": "exists",
+              "gt": "gt",
+              "gte": "gte",
+              "lt": "lt",
+              "lte": "lte",
+              "neq": "neq",
+              "not": "not"
+            }
+          }
+        ],
+        "name": "any"
+      },
+      "arg": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          },
+          {
+            "name": "ref",
+            "value": {
+              "kind": "property",
+              "pointer": "/ref"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/element",
+            "value": "arg"
+          },
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/text"
+            }
+          }
+        ],
+        "name": "arg"
+      },
+      "array": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/element",
+            "value": "array"
+          },
+          {
+            "discriminator": "/element",
+            "kind": "choice",
+            "pointer": "/entries",
+            "repeated": true,
+            "variants": {
+              "arg": "arg",
+              "array": "array",
+              "object": "object"
+            }
+          }
+        ],
+        "name": "array"
+      },
+      "assert": {
+        "attributes": [],
+        "content": [
+          {
+            "discriminator": "/kind",
+            "kind": "choice",
+            "pointer": "/conditions",
+            "repeated": true,
+            "variants": {
+              "all": "all",
+              "any": "any",
+              "eq": "eq",
+              "exists": "exists",
+              "gt": "gt",
+              "gte": "gte",
+              "lt": "lt",
+              "lte": "lte",
+              "neq": "neq",
+              "not": "not"
+            }
+          }
+        ],
+        "name": "assert"
+      },
+      "body": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "body"
+      },
+      "capture": {
+        "attributes": [
+          {
+            "name": "key",
+            "value": {
+              "kind": "property",
+              "pointer": "/key"
+            }
+          },
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          }
+        ],
+        "content": [],
+        "name": "capture"
+      },
+      "check": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "check"
+      },
+      "document": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "document"
+      },
+      "domain": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "domain"
+      },
+      "done": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "done"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "body",
+            "kind": "element",
+            "pointer": "/body",
+            "repeated": false
+          },
+          {
+            "element": "check",
+            "kind": "element",
+            "pointer": "/checklist",
+            "repeated": true
+          }
+        ],
+        "name": "done"
+      },
+      "eq": {
+        "attributes": [
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "eq"
+          }
+        ],
+        "name": "eq"
+      },
+      "equals": {
+        "attributes": [
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          }
+        ],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/text"
+            }
+          }
+        ],
+        "name": "equals"
+      },
+      "execute": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          },
+          {
+            "name": "description",
+            "value": {
+              "kind": "property",
+              "pointer": "/description"
+            }
+          },
+          {
+            "name": "mutating",
+            "value": {
+              "kind": "property",
+              "pointer": "/mutating"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "execute"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "document",
+            "kind": "element",
+            "pointer": "/document",
+            "repeated": false
+          },
+          {
+            "element": "variables",
+            "kind": "element",
+            "pointer": "/variables",
+            "repeated": false
+          },
+          {
+            "element": "capture",
+            "kind": "element",
+            "pointer": "/capture",
+            "repeated": true
+          },
+          {
+            "element": "reveal",
+            "kind": "element",
+            "pointer": "/reveal",
+            "repeated": true
+          }
+        ],
+        "name": "execute"
+      },
+      "exists": {
+        "attributes": [
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "exists"
+          }
+        ],
+        "name": "exists"
+      },
+      "fetch": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          },
+          {
+            "name": "description",
+            "value": {
+              "kind": "property",
+              "pointer": "/description"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "fetch"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "document",
+            "kind": "element",
+            "pointer": "/document",
+            "repeated": false
+          },
+          {
+            "element": "variables",
+            "kind": "element",
+            "pointer": "/variables",
+            "repeated": false
+          },
+          {
+            "element": "capture",
+            "kind": "element",
+            "pointer": "/capture",
+            "repeated": true
+          }
+        ],
+        "name": "fetch"
+      },
+      "field": {
+        "attributes": [
+          {
+            "name": "key",
+            "value": {
+              "kind": "property",
+              "pointer": "/key"
+            }
+          },
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "kind",
+            "value": {
+              "kind": "property",
+              "pointer": "/kind"
+            }
+          },
+          {
+            "name": "required",
+            "value": {
+              "kind": "property",
+              "pointer": "/required"
+            }
+          },
+          {
+            "name": "placeholder",
+            "value": {
+              "kind": "property",
+              "pointer": "/placeholder"
+            }
+          },
+          {
+            "name": "help",
+            "value": {
+              "kind": "property",
+              "pointer": "/help"
+            }
+          },
+          {
+            "name": "resourceType",
+            "value": {
+              "kind": "property",
+              "pointer": "/resourceType"
+            }
+          },
+          {
+            "name": "defaultValue",
+            "value": {
+              "kind": "property",
+              "pointer": "/defaultValue"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "validation",
+            "kind": "element",
+            "pointer": "/validation",
+            "repeated": false
+          },
+          {
+            "element": "option",
+            "kind": "element",
+            "pointer": "/options",
+            "repeated": true
+          }
+        ],
+        "name": "field"
+      },
+      "form": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "form"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "field",
+            "kind": "element",
+            "pointer": "/fields",
+            "repeated": true
+          }
+        ],
+        "name": "form"
+      },
+      "goal": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "goal"
+      },
+      "gt": {
+        "attributes": [
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "gt"
+          }
+        ],
+        "name": "gt"
+      },
+      "gte": {
+        "attributes": [
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "gte"
+          }
+        ],
+        "name": "gte"
+      },
+      "hint": {
+        "attributes": [
+          {
+            "name": "canSuggest",
+            "value": {
+              "kind": "property",
+              "pointer": "/canSuggest"
+            }
+          }
+        ],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": "/context"
+            }
+          }
+        ],
+        "name": "hint"
+      },
+      "info": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "info"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "body",
+            "kind": "element",
+            "pointer": "/body",
+            "repeated": false
+          },
+          {
+            "element": "check",
+            "kind": "element",
+            "pointer": "/checklist",
+            "repeated": true
+          }
+        ],
+        "name": "info"
+      },
+      "input": {
+        "attributes": [
+          {
+            "name": "key",
+            "value": {
+              "kind": "property",
+              "pointer": "/key"
+            }
+          },
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "kind",
+            "value": {
+              "kind": "property",
+              "pointer": "/kind"
+            }
+          },
+          {
+            "name": "required",
+            "value": {
+              "kind": "property",
+              "pointer": "/required"
+            }
+          },
+          {
+            "name": "resourceType",
+            "value": {
+              "kind": "property",
+              "pointer": "/resourceType"
+            }
+          }
+        ],
+        "content": [],
+        "name": "input"
+      },
+      "invariant": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "description",
+            "value": {
+              "kind": "property",
+              "pointer": "/description"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/when",
+            "repeated": false
+          },
+          {
+            "element": "assert",
+            "kind": "element",
+            "pointer": "/assert",
+            "repeated": false
+          }
+        ],
+        "name": "invariant"
+      },
+      "journey": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          },
+          {
+            "name": "icon",
+            "value": {
+              "kind": "property",
+              "pointer": "/icon"
+            }
+          },
+          {
+            "name": "estimatedMinutes",
+            "value": {
+              "kind": "property",
+              "pointer": "/estimatedMinutes"
+            }
+          }
+        ],
+        "content": [
+          {
+            "element": "summary",
+            "kind": "element",
+            "pointer": "/summary",
+            "repeated": false
+          },
+          {
+            "element": "domain",
+            "kind": "element",
+            "pointer": "/requiredDomains",
+            "repeated": true
+          },
+          {
+            "element": "input",
+            "kind": "element",
+            "pointer": "/inputs",
+            "repeated": true
+          },
+          {
+            "element": "output",
+            "kind": "element",
+            "pointer": "/outputs",
+            "repeated": true
+          },
+          {
+            "element": "knowledge-capture",
+            "kind": "element",
+            "pointer": "/knowledgeCaptureTemplate",
+            "repeated": false
+          },
+          {
+            "element": "invariant",
+            "kind": "element",
+            "pointer": "/invariants",
+            "repeated": true
+          },
+          {
+            "discriminator": "/kind",
+            "kind": "choice",
+            "pointer": "/steps",
+            "repeated": true,
+            "variants": {
+              "agent": "agent",
+              "done": "done",
+              "execute": "execute",
+              "fetch": "fetch",
+              "form": "form",
+              "info": "info",
+              "queryPick": "query-pick",
+              "schemaForm": "schema-form",
+              "waitFor": "wait-for"
+            }
+          }
+        ],
+        "name": "journey"
+      },
+      "knowledge-capture": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "knowledge-capture"
+      },
+      "lt": {
+        "attributes": [
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "lt"
+          }
+        ],
+        "name": "lt"
+      },
+      "lte": {
+        "attributes": [
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "lte"
+          }
+        ],
+        "name": "lte"
+      },
+      "manual-fallback": {
+        "attributes": [],
+        "content": [
+          {
+            "element": "body",
+            "kind": "element",
+            "pointer": "/body",
+            "repeated": false
+          },
+          {
+            "element": "check",
+            "kind": "element",
+            "pointer": "/checklist",
+            "repeated": true
+          }
+        ],
+        "name": "manual-fallback"
+      },
+      "neq": {
+        "attributes": [
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "type",
+            "value": {
+              "kind": "property",
+              "pointer": "/type"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "neq"
+          }
+        ],
+        "name": "neq"
+      },
+      "not": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "not"
+          },
+          {
+            "discriminator": "/kind",
+            "kind": "choice",
+            "pointer": "/conditions",
+            "repeated": true,
+            "variants": {
+              "all": "all",
+              "any": "any",
+              "eq": "eq",
+              "exists": "exists",
+              "gt": "gt",
+              "gte": "gte",
+              "lt": "lt",
+              "lte": "lte",
+              "neq": "neq",
+              "not": "not"
+            }
+          }
+        ],
+        "name": "not"
+      },
+      "object": {
+        "attributes": [
+          {
+            "name": "name",
+            "value": {
+              "kind": "property",
+              "pointer": "/name"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/element",
+            "value": "object"
+          },
+          {
+            "discriminator": "/element",
+            "kind": "choice",
+            "pointer": "/entries",
+            "repeated": true,
+            "variants": {
+              "arg": "arg",
+              "array": "array",
+              "object": "object"
+            }
+          }
+        ],
+        "name": "object"
+      },
+      "option": {
+        "attributes": [
+          {
+            "name": "value",
+            "value": {
+              "kind": "property",
+              "pointer": "/value"
+            }
+          },
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "detail",
+            "value": {
+              "kind": "property",
+              "pointer": "/detail"
+            }
+          }
+        ],
+        "content": [],
+        "name": "option"
+      },
+      "output": {
+        "attributes": [
+          {
+            "name": "key",
+            "value": {
+              "kind": "property",
+              "pointer": "/key"
+            }
+          },
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "kind",
+            "value": {
+              "kind": "property",
+              "pointer": "/kind"
+            }
+          },
+          {
+            "name": "required",
+            "value": {
+              "kind": "property",
+              "pointer": "/required"
+            }
+          },
+          {
+            "name": "resourceType",
+            "value": {
+              "kind": "property",
+              "pointer": "/resourceType"
+            }
+          }
+        ],
+        "content": [],
+        "name": "output"
+      },
+      "query-pick": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          },
+          {
+            "name": "description",
+            "value": {
+              "kind": "property",
+              "pointer": "/description"
+            }
+          },
+          {
+            "name": "listPath",
+            "value": {
+              "kind": "property",
+              "pointer": "/listPath"
+            }
+          },
+          {
+            "name": "labelPath",
+            "value": {
+              "kind": "property",
+              "pointer": "/labelPath"
+            }
+          },
+          {
+            "name": "sublabelPath",
+            "value": {
+              "kind": "property",
+              "pointer": "/sublabelPath"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "queryPick"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "document",
+            "kind": "element",
+            "pointer": "/document",
+            "repeated": false
+          },
+          {
+            "element": "variables",
+            "kind": "element",
+            "pointer": "/variables",
+            "repeated": false
+          },
+          {
+            "element": "capture",
+            "kind": "element",
+            "pointer": "/capture",
+            "repeated": true
+          }
+        ],
+        "name": "query-pick"
+      },
+      "reveal": {
+        "attributes": [
+          {
+            "name": "key",
+            "value": {
+              "kind": "property",
+              "pointer": "/key"
+            }
+          },
+          {
+            "name": "label",
+            "value": {
+              "kind": "property",
+              "pointer": "/label"
+            }
+          },
+          {
+            "name": "copyable",
+            "value": {
+              "kind": "property",
+              "pointer": "/copyable"
+            }
+          },
+          {
+            "name": "monospaced",
+            "value": {
+              "kind": "property",
+              "pointer": "/monospaced"
+            }
+          }
+        ],
+        "content": [],
+        "name": "reveal"
+      },
+      "schema": {
+        "attributes": [],
+        "content": [
+          {
+            "kind": "json_text",
+            "pointer": ""
+          }
+        ],
+        "name": "schema"
+      },
+      "schema-form": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          },
+          {
+            "name": "outputKey",
+            "value": {
+              "kind": "property",
+              "pointer": "/outputKey"
+            }
+          },
+          {
+            "name": "schema",
+            "value": {
+              "kind": "property",
+              "pointer": "/schemaReference"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "schemaForm"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "schema",
+            "kind": "element",
+            "pointer": "/schema",
+            "repeated": false
+          }
+        ],
+        "name": "schema-form"
+      },
+      "summary": {
+        "attributes": [],
+        "content": [
+          {
+            "explicit_cdata": true,
+            "kind": "text",
+            "value": {
+              "kind": "property",
+              "pointer": ""
+            }
+          }
+        ],
+        "name": "summary"
+      },
+      "validation": {
+        "attributes": [
+          {
+            "name": "pattern",
+            "value": {
+              "kind": "property",
+              "pointer": "/pattern"
+            }
+          },
+          {
+            "name": "min",
+            "value": {
+              "kind": "property",
+              "pointer": "/min"
+            }
+          },
+          {
+            "name": "max",
+            "value": {
+              "kind": "property",
+              "pointer": "/max"
+            }
+          }
+        ],
+        "content": [],
+        "name": "validation"
+      },
+      "variables": {
+        "attributes": [],
+        "content": [
+          {
+            "discriminator": "/element",
+            "kind": "choice",
+            "pointer": "/entries",
+            "repeated": true,
+            "variants": {
+              "arg": "arg",
+              "array": "array",
+              "object": "object"
+            }
+          }
+        ],
+        "name": "variables"
+      },
+      "wait-for": {
+        "attributes": [
+          {
+            "name": "id",
+            "value": {
+              "kind": "property",
+              "pointer": "/id"
+            }
+          },
+          {
+            "name": "title",
+            "value": {
+              "kind": "property",
+              "pointer": "/title"
+            }
+          },
+          {
+            "name": "description",
+            "value": {
+              "kind": "property",
+              "pointer": "/description"
+            }
+          },
+          {
+            "name": "path",
+            "value": {
+              "kind": "property",
+              "pointer": "/path"
+            }
+          },
+          {
+            "name": "intervalSeconds",
+            "value": {
+              "kind": "property",
+              "pointer": "/intervalSeconds"
+            }
+          },
+          {
+            "name": "timeoutSeconds",
+            "value": {
+              "kind": "property",
+              "pointer": "/timeoutSeconds"
+            }
+          }
+        ],
+        "content": [
+          {
+            "kind": "assert_value",
+            "pointer": "/kind",
+            "value": "waitFor"
+          },
+          {
+            "element": "when",
+            "kind": "element",
+            "pointer": "/condition",
+            "repeated": false
+          },
+          {
+            "element": "hint",
+            "kind": "element",
+            "pointer": "/hint",
+            "repeated": false
+          },
+          {
+            "element": "document",
+            "kind": "element",
+            "pointer": "/document",
+            "repeated": false
+          },
+          {
+            "element": "variables",
+            "kind": "element",
+            "pointer": "/variables",
+            "repeated": false
+          },
+          {
+            "element": "equals",
+            "kind": "element",
+            "pointer": "/equals",
+            "repeated": false
+          }
+        ],
+        "name": "wait-for"
+      },
+      "when": {
+        "attributes": [],
+        "content": [
+          {
+            "discriminator": "/kind",
+            "kind": "choice",
+            "pointer": "/conditions",
+            "repeated": true,
+            "variants": {
+              "all": "all",
+              "any": "any",
+              "eq": "eq",
+              "exists": "exists",
+              "gt": "gt",
+              "gte": "gte",
+              "lt": "lt",
+              "lte": "lte",
+              "neq": "neq",
+              "not": "not"
+            }
+          }
+        ],
+        "name": "when"
+      }
+    },
+    "format": "cococo-xml-bindings/1",
+    "root": "journey"
+  }
+}

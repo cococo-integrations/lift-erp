@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "Trigger": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "description": "Runs on a schedule. A path or pattern would have no meaning.",
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "path"
+                ]
+              },
+              {
+                "required": [
+                  "pattern"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "kind": {
+              "const": "CRON"
+            }
+          },
+          "required": [
+            "schedule"
+          ],
+          "title": "Cron"
+        },
+        {
+          "description": "Follows a single file line by line. A pattern would have no meaning — tail watches one path, not a set.",
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "schedule"
+                ]
+              },
+              {
+                "required": [
+                  "pattern"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "kind": {
+              "const": "TAIL"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "title": "Tail"
+        },
+        {
+          "description": "Fires when a file appears in or disappears from a directory. `pattern` optionally narrows which files count.",
+          "not": {
+            "required": [
+              "schedule"
+            ]
+          },
+          "properties": {
+            "kind": {
+              "enum": [
+                "FILE_CREATED",
+                "FILE_DELETED"
+              ]
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "title": "File watch"
+        }
+      ],
+      "properties": {
+        "handler": {
+          "description": "Key into the edge app's handlers map.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "CRON",
+            "TAIL",
+            "FILE_CREATED",
+            "FILE_DELETED"
+          ]
+        },
+        "name": {
+          "description": "Unique within the edge app.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pattern": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schedule": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "handler"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://schemae.tripleclabs.de/schemas/iac/edge-app-triggers.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The triggers that invoke an edge app's handlers. `kind` selects which of the remaining fields apply — a rule the GraphQL type can only state in field descriptions, because every kind-specific field must be nullable to accommodate the others.",
+  "examples": [
+    [
+      {
+        "handler": "sync",
+        "kind": "CRON",
+        "name": "nightly-sync",
+        "schedule": "0 2 * * *"
+      },
+      {
+        "handler": "ingest",
+        "kind": "FILE_CREATED",
+        "name": "incoming-artwork",
+        "path": "/var/spool/artwork",
+        "pattern": "*.pdf"
+      }
+    ]
+  ],
+  "items": {
+    "$ref": "#/$defs/Trigger"
+  },
+  "title": "Edge app triggers",
+  "type": "array"
+}

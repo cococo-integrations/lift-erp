@@ -1,0 +1,356 @@
+{
+  "$defs": {
+    "DataContainerSchemaSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "maxPerInstance": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "schema": {
+          "format": "json-schema",
+          "type": "string"
+        },
+        "taggableTypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "schema"
+      ],
+      "type": "object"
+    },
+    "IntegrationActionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "configSchema": {
+          "format": "json-schema",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scriptName": {
+          "format": "bundle-file-ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "name",
+        "scriptName"
+      ],
+      "type": "object"
+    },
+    "IntegrationEventSubscription": {
+      "additionalProperties": false,
+      "properties": {
+        "filter": {
+          "format": "json-object",
+          "type": "string"
+        },
+        "source": {
+          "format": "lua",
+          "type": "string",
+          "x-cococo-test-contract": "lua-integration.testing.json"
+        },
+        "topic": {
+          "description": "Data change event topic, `resource.verb` (e.g. `job.updated`). The listDataChangeEventTopics query returns every valid topic.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "topic"
+      ],
+      "type": "object"
+    },
+    "IntegrationTimer": {
+      "additionalProperties": false,
+      "properties": {
+        "cron": {
+          "type": "string"
+        },
+        "every": {
+          "type": "string"
+        },
+        "jitter": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "format": "lua",
+          "type": "string",
+          "x-cococo-test-contract": "lua-integration.testing.json"
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "type": "object"
+    },
+    "ProtoDescriptorSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "path"
+      ],
+      "type": "object"
+    },
+    "ResourceInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "type": "string"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "apiclient",
+            "database/sql",
+            "protocol/http",
+            "protocol/jmf",
+            "protocol/mqtt",
+            "script",
+            "script/JDF_TEMPLATE",
+            "script/JMF_TEMPLATE",
+            "script/ML_DATA_QUERY",
+            "script/SCRIPT",
+            "template",
+            "template/STENCIL",
+            "template/XML",
+            "template/XMLPDF"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://schemae.tripleclabs.de/schemas/iac/integration-definition.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "An integration definition as exportIntegrationDefinition writes it and importIntegrationDefinition reads it. Generated from the catalog proto; see the pulse://integration-guide MCP resource for how the pieces fit.",
+  "properties": {
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/IntegrationActionSpec"
+      },
+      "type": "array"
+    },
+    "configSchema": {
+      "format": "json-schema",
+      "type": "string"
+    },
+    "customAppFiles": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "dataContainerSchemas": {
+      "items": {
+        "$ref": "#/$defs/DataContainerSchemaSpec"
+      },
+      "type": "array"
+    },
+    "engineVersion": {
+      "const": 2,
+      "type": "integer"
+    },
+    "integrationId": {
+      "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$",
+      "type": "string"
+    },
+    "manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/IntegrationActionSpec"
+          },
+          "type": "array"
+        },
+        "dataContainerSchemas": {
+          "items": {
+            "$ref": "#/$defs/DataContainerSchemaSpec"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$",
+          "type": "string"
+        },
+        "initSource": {
+          "format": "lua",
+          "type": "string",
+          "x-cococo-test-contract": "lua-integration.testing.json"
+        },
+        "libraries": {
+          "additionalProperties": {
+            "format": "lua",
+            "type": "string",
+            "x-cococo-test-contract": "lua-integration.testing.json"
+          },
+          "type": "object"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "protoDescriptors": {
+          "items": {
+            "$ref": "#/$defs/ProtoDescriptorSpec"
+          },
+          "type": "array"
+        },
+        "resources": {
+          "items": {
+            "$ref": "#/$defs/ResourceInterface"
+          },
+          "type": "array"
+        },
+        "runtimeMode": {
+          "enum": [
+            "BUNDLE",
+            "SCRIPT_ACTOR"
+          ],
+          "type": "string"
+        },
+        "sdkVersion": {
+          "pattern": "^\\d+\\.\\d+$",
+          "type": "string"
+        },
+        "shutdownSource": {
+          "format": "lua",
+          "type": "string",
+          "x-cococo-test-contract": "lua-integration.testing.json"
+        },
+        "subscriptions": {
+          "items": {
+            "$ref": "#/$defs/IntegrationEventSubscription"
+          },
+          "type": "array"
+        },
+        "timeoutMs": {
+          "maximum": 60000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "timers": {
+          "items": {
+            "$ref": "#/$defs/IntegrationTimer"
+          },
+          "type": "array"
+        },
+        "upgradeSource": {
+          "format": "lua",
+          "type": "string",
+          "x-cococo-test-contract": "lua-integration.testing.json"
+        },
+        "version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "permissions",
+        "resources",
+        "sdkVersion",
+        "version"
+      ],
+      "type": "object"
+    },
+    "policy": {
+      "format": "casbin-yaml",
+      "type": "string"
+    },
+    "protoDescriptors": {
+      "additionalProperties": {
+        "contentEncoding": "base64",
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "scripts": {
+      "additionalProperties": {
+        "format": "lua",
+        "type": "string",
+        "x-cococo-test-contract": "lua-integration.testing.json"
+      },
+      "type": "object"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$",
+      "type": "string"
+    },
+    "workflows": {
+      "additionalProperties": {
+        "description": "Workflow XML source for .xml files (preferred), or legacy YAML for .yaml/.yml files",
+        "format": "workflow-source",
+        "type": "string"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "actions",
+    "customAppFiles",
+    "dataContainerSchemas",
+    "engineVersion",
+    "integrationId",
+    "manifest",
+    "protoDescriptors",
+    "scripts",
+    "version",
+    "workflows"
+  ],
+  "title": "Integration definition",
+  "type": "object"
+}

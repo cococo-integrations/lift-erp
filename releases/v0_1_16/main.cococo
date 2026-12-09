@@ -1,0 +1,87 @@
+integration_resource_requirement "lift" {
+  id = "lift"
+  type = "protocol/http"
+  description = "Lift ERP REST API endpoint; the base URL ends in /erp."
+}
+
+integration_document "this" {
+  integrationId = "com.wearecococo.lift-erp"
+  version = "0.1.16"
+  sdkVersion = "2.0"
+  description = "Sync Lift ERP customers, contacts, orders and production into Cococo."
+  timeoutMs = 60000
+  resources = [integration_resource_requirement.lift]
+  dataContainerSchemas = [
+    integration_data_container_schema.sync_state,
+    integration_data_container_schema.orders_state,
+    integration_data_container_schema.order_fingerprint,
+    integration_data_container_schema.order_lots,
+    integration_data_container_schema.progress_state,
+  ]
+  policy = {
+    statements = [{
+      effect = "ALLOW"
+      actions = [
+        "contact:read", "contact:write", "customer:read", "customer:write", "device:execute", "device:read",
+        "order:read", "order:write", "job:read", "job:write", "jobGroup:read", "jobGroup:write", "jobGroup:list",
+        "component:read", "component:write", "operation:read", "operation:write",
+      ]
+      resources = ["*"]
+    }]
+  }
+  configurationSchema = {
+    type = "object"
+    additionalProperties = false
+    # The password is an instance secret, set after installation, so it cannot
+    # be required of the configuration document itself; raw.lua insists on it.
+    required = ["username"]
+    properties = {
+      username = { type = "string", title = "Lift API username", minLength = 1 }
+      password = { type = "string", title = "Lift API password", minLength = 1, writeOnly = true, format = "password" }
+      scheduleCustomers = { type = "boolean", title = "Sync customers and their contacts on a schedule", default = false }
+      scheduleContacts = { type = "boolean", title = "Sweep all contacts on a schedule", default = false }
+      scheduleOrders = { type = "boolean", title = "Sync orders, jobs and operations on a schedule", default = false }
+      scheduleProgress = { type = "boolean", title = "Follow production progress on the Lift dashboard on a schedule", default = false }
+      mapping = {
+        type = "string"
+        title = "Mapping overrides (JSON)"
+        description = "JSON object merged over the built-in default mapping: statusCodes, stepStatus, operationKinds, dimensions, productCodeLabel, kitMode, kitModes, componentKinds, kitParentJob, currency. Empty for the defaults."
+        default = ""
+      }
+    }
+  }
+  actor = {
+    libraries = [
+      integration_library.sync,
+      integration_library.lift,
+      integration_library.contacts,
+      integration_library.customers,
+      integration_library.handlers,
+      integration_library.raw,
+      integration_library.mapping,
+      integration_library.orders,
+      integration_library.progress,
+    ]
+    actions = [
+      integration_action.sync_customers,
+      integration_action.sync_contacts,
+      integration_action.sync_orders,
+      integration_action.sync_order,
+      integration_action.sync_progress,
+      integration_action.sync_status,
+      integration_action.reset_sync,
+      integration_action.lift_get,
+    ]
+    timers = [
+      integration_timer.sync_customers,
+      integration_timer.sync_contacts,
+      integration_timer.sync_orders,
+      integration_timer.sync_progress,
+    ]
+  }
+}
+
+output "document" {
+  type = "model<integration_document>"
+  value = integration_document.this
+}

@@ -1,0 +1,27 @@
+# Timers fire on schedule but only do work when the instance configuration
+# enables them (scheduleCustomers / scheduleContacts / scheduleOrders /
+# scheduleProgress).
+
+integration_timer "sync_customers" {
+  name     = "sync_customers"
+  schedule = { every = "5m" }
+  source   = file("lua/timers/sync_customers.lua")
+}
+
+integration_timer "sync_contacts" {
+  name     = "sync_contacts"
+  schedule = { every = "30m" }
+  source   = file("lua/timers/sync_contacts.lua")
+}
+
+integration_timer "sync_orders" {
+  name     = "sync_orders"
+  schedule = { every = "5m" }
+  source   = file("lua/timers/sync_orders.lua")
+}
+
+integration_timer "sync_progress" {
+  name     = "sync_progress"
+  schedule = { every = "5m" }
+  source   = file("lua/timers/sync_progress.lua")
+}
